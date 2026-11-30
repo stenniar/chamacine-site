@@ -12,6 +12,7 @@
 
 :root {
   --u: calc(100vw / 1920);
+  --ox: 0px;  /* sobra de cada lado quando o layout é reduzido para caber na altura da tela (site.js) */
   --preto: #000;
   --grafite: #2b2b2b;
   --vermelho: #EC1600;
@@ -23,14 +24,21 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--preto); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { font-family: "Stara", "Helvetica Neue", Arial, sans-serif; font-weight: 500; overflow-x: hidden; background: var(--preto); color: var(--texto); }
+body { font-family: "Stara", "Helvetica Neue", Arial, sans-serif; font-weight: 500; overflow-x: clip; background: var(--preto); color: var(--texto); }
 img { max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
 
 /* ---------- Seções e posição absoluta (computador) ---------- */
-.s { position: relative; width: 100%; height: calc(var(--h) * var(--u)); overflow: hidden; background: var(--preto) center top / 100% auto no-repeat; }
-.a { position: absolute; left: calc(var(--x, 0) * var(--u)); top: calc(var(--y, 0) * var(--u)); }
+.s { position: relative; width: 100%; height: calc(var(--h) * var(--u)); overflow: hidden; background-color: var(--preto); isolation: isolate; }
+/* o fundo do layout fica na coluna do layout; nas sobras dos lados continua a cor da seção, com a borda esfumada */
+.s::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--ox); width: calc(1920 * var(--u)); pointer-events: none;
+  background: center top / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(calc(var(--ox) * .7), 110px), #000 calc(100% - min(calc(var(--ox) * .7), 110px)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 min(calc(var(--ox) * .7), 110px), #000 calc(100% - min(calc(var(--ox) * .7), 110px)), transparent);
+}
+.a { position: absolute; left: calc(var(--ox) + var(--x, 0) * var(--u)); top: calc(var(--y, 0) * var(--u)); }
 img.a, .a[style*="--w"] { width: calc(var(--w) * var(--u)); }
 img.a { height: auto; display: block; }
 .t { white-space: nowrap; }
@@ -39,13 +47,29 @@ br.d { display: inline; }
 .dir { margin: 0; }
 .infos { list-style: none; }
 
-.sobre     { background-image: url("img/fundo-sobre.jpg"); }
-.servicos  { background-image: url("img/fundo-servicos.jpg"); }
+.sobre::before     { background-image: url("img/fundo-sobre.jpg"); }
+.servicos::before  { background-image: url("img/fundo-servicos.jpg"); }
+.video-sec::before { background-image: url("img/fundo-video.jpg"); }
 /* fundo da roda: cinza claro da referência (Axle Bloom #ececec), com o rasgo de transição vindo de Serviços */
-.recentes  { background: #ececec url("img/borda-projetos.png") center top / 100% auto no-repeat; }
-.contato   { background-image: url("img/fundo-contato.jpg"); }
-.rodape    { background-image: url("img/fundo-rodape.jpg"); }
-.topo      { background-image: url("img/fundo-topo.jpg"); }
+.recentes::before  { background-image: url("img/borda-projetos.png"); background-size: 100% auto; }
+.contato::before   { background-image: url("img/fundo-contato.jpg"); }
+/* Serviços e Contato: fundo estendido 480 px de cada lado (grunge e mãos completos nas laterais) */
+.servicos::before, .contato::before {
+  left: calc(var(--ox) - 480 * var(--u)); width: calc(2880 * var(--u));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+.servicos::before { background-image: url("img/fundo-servicos-largo.jpg"); }
+.contato::before  { background-image: url("img/fundo-contato-largo.jpg"); }
+.rodape::before    { background-image: url("img/fundo-rodape.jpg"); }
+.topo::before      { background-image: url("img/fundo-topo.jpg"); }
+/* cor das sobras dos lados = cor da borda de cada fundo */
+.servicos { background-color: #282828; }
+/* Sobre e Vídeo: nas sobras dos lados continua a textura do fundo, com a faixa granulada de cima de ponta a ponta */
+.sobre     { background: #e21500 url("img/lado-sobre.jpg") center top / auto 100% repeat-x; }
+.video-sec { background: #ec1300 url("img/lado-video.jpg") center top / auto 100% repeat-x; }
+.caixa-sobre { display: contents; }
+.recentes { background-color: #ececec; } .contato { background-color: #272727; } .rodape { background-color: #ec1300; }
 
 /* ---------- Tipografia ---------- */
 .tit { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; font-size: calc(62.5 * var(--u)); line-height: 1.2; color: var(--texto); }
@@ -61,14 +85,14 @@ br.d { display: inline; }
 
 
 /* ---------- 01 · Topo ---------- */
-.logo { position: absolute; z-index: 4; left: calc(127 * var(--u)); top: calc(166 * var(--u)); width: calc(382 * var(--u)); display: block; }
+.logo { position: absolute; z-index: 4; left: calc(var(--ox) + 127 * var(--u)); top: calc(166 * var(--u)); width: calc(382 * var(--u)); display: block; }
 .logo img { width: 100%; display: block; }
 .menu a {
   position: absolute; z-index: 4; color: var(--vermelho-menu); text-decoration: none; white-space: nowrap;
   font-size: calc(41.67 * var(--u)); letter-spacing: .02em; line-height: 1;
 }
 .menu a:hover, .menu a:focus-visible { text-decoration: underline; text-underline-offset: .15em; outline: none; }
-.idiomas { position: absolute; z-index: 4; left: calc(1600 * var(--u)); top: calc(55 * var(--u)); width: calc(280 * var(--u)); }
+.idiomas { position: absolute; z-index: 4; left: calc(var(--ox) + 1600 * var(--u)); top: calc(55 * var(--u)); width: calc(280 * var(--u)); }
 .idiomas img { width: 100%; display: block; }
 .idiomas a { position: absolute; top: 0; height: 100%; width: 25%; }
 .idiomas a:nth-of-type(1) { left: 0 } .idiomas a:nth-of-type(2) { left: 25% } .idiomas a:nth-of-type(3) { left: 50% } .idiomas a:nth-of-type(4) { left: 75% }
@@ -178,9 +202,10 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
    CELULAR
    ========================================================= */
 @media (max-width: 760px) {
-  :root { --u: calc(100vw / 760); }  /* usado pelo topo */
+  .s:not(.topo)::before { left: 0; width: 100%; background-size: cover; -webkit-mask-image: none; mask-image: none; }
+  .s.recentes::before { background-size: 100% auto; }
   .s:not(.topo) {
-    height: auto; overflow: hidden; background-size: cover; background-position: center top;
+    height: auto; overflow: hidden;
     padding-block: 64px 56px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
   .s:not(.topo) .a { position: static; transform: none; width: auto; }
@@ -191,11 +216,9 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
   .corpo { font-size: 17px; line-height: 1.45; max-width: 60ch; }
 
   /* topo */
-  .topo { height: max(100svh, calc(1440 * var(--u))); }
-  .menu, .idiomas { display: none; }
-  .logo { left: 20px; top: calc(60 * var(--u)); width: 150px; }
+  /* topo: igual ao computador, só reduzido (escala = largura da tela / 1920) */
   .menu-cel {
-    display: block; position: absolute; z-index: 5; right: max(20px, env(safe-area-inset-right, 0px)); top: calc(66 * var(--u) + env(safe-area-inset-top, 0px));
+    display: none; position: absolute; z-index: 5; right: max(20px, env(safe-area-inset-right, 0px)); top: calc(66 * var(--u) + env(safe-area-inset-top, 0px));
     background: none; border: 0; color: var(--vermelho-menu); font: 600 18px/1 "Stara", sans-serif; letter-spacing: .04em; cursor: pointer; padding: 8px 0;
   }
   .menu-cel-painel:not([hidden]) {
@@ -205,8 +228,15 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
   .menu-cel-painel a { color: var(--vermelho-menu); font: 600 34px/1.1 "Stara", sans-serif; text-decoration: none; }
   .fechar-menu { position: absolute; right: 18px; top: calc(14px + env(safe-area-inset-top, 0px)); background: none; border: 0; color: var(--creme); font: 900 36px/1 "Stara", sans-serif; cursor: pointer; padding: 8px; }
 
-  /* sobre */
-  .sobre { position: relative; }
+  /* sobre: o título desce para baixo da faixa granulada e o texto fica dentro do box vermelho */
+  .sobre { position: relative; padding-top: 72px !important; }
+  .s.sobre::before { background: url("img/lado-sobre.jpg") center top / auto 100% repeat-x; }
+  .caixa-sobre {
+    display: block; position: relative; z-index: 1; background: #ee1a06; border-radius: 14px;
+    padding: 22px 20px 24px; box-shadow: 0 10px 26px rgba(0,0,0,.28);
+  }
+  .caixa-sobre .tit { margin-bottom: 10px; }
+  .caixa-sobre .corpo { margin-bottom: 0 !important; }
   .sobre .fogo { position: absolute !important; left: auto; right: 14px; top: 34px; width: 74px !important; }
   .sobre .tit:first-of-type { padding-right: 100px; }
   .sobre .corpo { margin-bottom: 44px; padding-right: 0; }
@@ -229,7 +259,7 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
   .s.recentes { display: flex; flex-direction: column; background-size: 100% auto; background-position: center top; }
   .recentes .dica { font-size: 11px; order: 1; }
   .recentes .tit { order: 0; }
-  .roda { order: 2; position: relative !important; left: auto; top: auto; width: calc(100% + 40px) !important; margin: 4px -20px 0; height: min(110vw, 480px); }
+  .roda { order: 2; position: relative !important; left: auto !important; top: auto; width: calc(100% + 40px) !important; margin: 70px -20px 40px; height: min(110vw, 480px); }
   /* a tela de desenho passa um pouco acima e abaixo da caixa, para os cartões não serem cortados */
   #palco { top: -22%; height: 144%; }
   .sombra-chao { left: 22%; top: auto; bottom: 2%; width: 56%; height: 8%; }
@@ -268,3 +298,75 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
   .janela { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
   .janela img { max-width: 260px; }
 }
+
+/* =========================================================
+   LAYOUT 02 — menu em pílula, Ciranda, ícones animados, vídeo e seções empilhadas
+   ========================================================= */
+:root {
+  /* movimento: valores únicos usados em todo o site */
+  --mov-mola: cubic-bezier(.34, 1.56, .64, 1);   /* leve "quique" */
+  --mov-suave: cubic-bezier(.2, .8, .2, 1);
+  --mov-rapido: .35s;
+  --mov-medio: .55s;
+  --raio-video: calc(30 * var(--u));
+}
+
+/* Menu: fundo preto em pílula atrás dos links (layout 02) */
+.menu-pilula {
+  position: absolute; z-index: 3; left: calc(var(--ox) + 677 * var(--u)); top: calc(199 * var(--u));
+  width: calc(974 * var(--u)); height: calc(58 * var(--u)); border-radius: 999px; background: var(--preto);
+}
+
+/* Sobre nós: Ciranda em vídeo; o branco do vídeo some no vermelho (multiplicar, como tinta impressa) */
+.ciranda { display: block; height: auto; mix-blend-mode: multiply; pointer-events: none; }
+.dino-corpo { max-width: none; }
+
+/* Serviços: o ícone dá uma levantadinha quando o mouse passa (ou no foco do teclado) */
+.serv { outline: none; }
+.serv .ico { transition: transform var(--mov-medio) var(--mov-mola), filter var(--mov-rapido) ease; transform-origin: 50% 90%; will-change: transform; }
+.serv .serv-txt { transition: transform var(--mov-medio) var(--mov-suave); }
+.serv:hover .ico, .serv:focus-visible .ico { animation: pulinho .7s var(--mov-suave) both; filter: drop-shadow(0 calc(14 * var(--u)) calc(10 * var(--u)) rgba(0,0,0,.45)); }
+.serv:hover .serv-txt, .serv:focus-visible .serv-txt { transform: translateY(calc(-4 * var(--u))); }
+.serv:focus-visible .serv-txt h3 { text-decoration: underline; text-underline-offset: .15em; }
+@keyframes pulinho {
+  0%   { transform: translateY(0) rotate(0); }
+  35%  { transform: translateY(calc(-22 * var(--u))) rotate(-6deg) scale(1.04); }
+  65%  { transform: translateY(calc(-12 * var(--u))) rotate(3deg) scale(1.02); }
+  100% { transform: translateY(calc(-16 * var(--u))) rotate(0) scale(1.03); }
+}
+
+/* Vídeo: moldura arredondada que cresce com a rolagem (referência mdx.so) */
+.vitrine {
+  height: calc(932 * var(--u)); border-radius: var(--raio-video); overflow: hidden; background: #111;
+  transform-origin: 50% 50%; will-change: transform, opacity;
+  box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(0,0,0,.35);
+}
+.vitrine video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.som {
+  /* cantinho superior direito do vídeo */
+  position: absolute; right: calc(36 * var(--u)); top: calc(36 * var(--u));
+  display: flex; align-items: center; gap: calc(16 * var(--u)); min-height: 44px;
+  padding: calc(18 * var(--u)) calc(34 * var(--u)); border-radius: 999px; cursor: pointer;
+  background: rgba(0,0,0,.55); color: var(--creme); border: 1px solid rgba(255,247,237,.5);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font: 900 calc(24 * var(--u)) / 1 "Stara", sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  transition: opacity var(--mov-rapido) ease, background var(--mov-rapido) ease;
+}
+.som svg { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+.som:hover { background: var(--vermelho); }
+.som[aria-pressed="true"] { opacity: 0; }
+.vitrine:hover .som[aria-pressed="true"], .som[aria-pressed="true"]:focus-visible { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .serv:hover .ico, .serv:focus-visible .ico { animation: none; transform: translateY(calc(-8 * var(--u))); }
+}
+
+@media (max-width: 760px) {
+  .sobre .dino-corpo { display: none; }
+  .sobre .ciranda { width: calc(100% + 40px) !important; max-width: none; margin: 28px -20px -56px; }
+  .s.video-sec { padding-block: 40px; }
+  .vitrine { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; }
+  .som { padding: 10px 14px; font-size: 11px; gap: 8px; white-space: nowrap; right: 10px; top: 10px; min-height: 36px; }
+  .som svg { width: 16px; height: 16px; }
+}
+
