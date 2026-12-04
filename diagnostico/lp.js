@@ -11,8 +11,8 @@ const CHAMA_LP = {
   whatsapp: '5584996305371',
   // Supabase da Chama (Project Settings -> API). Só a URL e a chave PÚBLICA (anon / publishable).
   // NUNCA cole aqui a service_role / secret.
-  supabaseUrl: '',        // Ex.: 'https://abcdefghijklmnop.supabase.co'
-  supabaseAnon: '',       // Ex.: 'eyJhbGciOi...' ou 'sb_publishable_...'
+  supabaseUrl: 'https://heyrntymkmxgfwosomji.supabase.co',
+  supabaseAnon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhleXJudHlta214Z2Z3b3NvbWppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTg1ODMsImV4cCI6MjExMTk3NDU4M30.aWukmjy98i94ZJntTwr26nJeNVR3VAOZ8Qzqkwjmfbc',
 };
 
 (() => {
