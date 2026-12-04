@@ -4,7 +4,7 @@
 // ===== PREENCHA AQUI quando tiver os códigos das contas de anúncio =====
 // Deixe vazio ('') o que ainda não existir: nada é carregado.
 const CHAMA_LP = {
-  metaPixel: '',          // ID do Pixel/Conjunto de dados da Meta, só números. Ex.: '123456789012345'
+  metaPixel: '1133384796234804', // ID do Pixel/Conjunto de dados da Meta, só números. Ex.: '123456789012345'
   ga4: '',                // Google Analytics 4. Ex.: 'G-XXXXXXXXXX'
   googleAds: '',          // Google Ads. Ex.: 'AW-123456789'
   googleAdsLead: '',      // Rótulo da conversão "Lead" do Google Ads. Ex.: 'AbCdEfGhIjKlMn'
