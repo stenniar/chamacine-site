@@ -427,6 +427,12 @@ dialog::backdrop { background: rgba(0,0,0,.72); }
 .cl-voltar { background: none; border: 0; cursor: pointer; padding: calc(10 * var(--u)) calc(6 * var(--u)); font: 600 max(13px, calc(21 * var(--u))) "Stara", sans-serif; color: #5b5550; white-space: nowrap; }
 .cl-voltar:hover { color: #141414; text-decoration: underline; }
 .cl-erro { min-height: 1.3em; margin: calc(12 * var(--u)) 0 0; font-weight: 600; font-size: max(12px, calc(20 * var(--u))); color: #c41200; }
+/* a seção cresce junto com o cartão: em telas médias os pisos em px deixam o cartão
+   mais alto que as 920 unidades da seção, e o fim dele ficava embaixo do rodapé */
+@media (min-width: 761px) {
+  .contato { height: auto; min-height: calc(var(--h) * var(--u)); padding-bottom: max(40px, calc(90 * var(--u))); }
+  .contato .cartao-lead { position: relative; top: 0; margin-top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); min-width: 460px; }
+}
 .cl-passo:not([hidden]) { animation: cl-entra .35s var(--mov-suave); }
 @keyframes cl-entra { from { opacity: 0; transform: translateX(calc(24 * var(--u))); } to { opacity: 1; transform: none; } }
 
