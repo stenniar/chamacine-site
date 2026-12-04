@@ -9,8 +9,10 @@ const CHAMA_LP = {
   googleAds: '',          // Google Ads. Ex.: 'AW-123456789'
   googleAdsLead: '',      // Rótulo da conversão "Lead" do Google Ads. Ex.: 'AbCdEfGhIjKlMn'
   whatsapp: '5584996305371',
-  supabaseUrl: 'https://lebvoxferenmncuddkhs.supabase.co',
-  supabaseAnon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnZveGZlcmVubW5jdWRka2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzE4MjUsImV4cCI6MjExMTIwNzgyNX0.YINEQ9ZfuLhFg7ikOYjgvUng7bRfkPbomq1TUWIYfag',
+  // Supabase da Chama (Project Settings -> API). Só a URL e a chave PÚBLICA (anon / publishable).
+  // NUNCA cole aqui a service_role / secret.
+  supabaseUrl: '',        // Ex.: 'https://abcdefghijklmnop.supabase.co'
+  supabaseAnon: '',       // Ex.: 'eyJhbGciOi...' ou 'sb_publishable_...'
 };
 
 (() => {
@@ -107,12 +109,15 @@ const CHAMA_LP = {
       };
 
       botao.disabled = true; botao.textContent = 'Enviando…';
-      let salvo = false;
-      try {
+      let salvo = null;   // null = banco ainda não configurado (vai direto para o WhatsApp, sem aviso de erro)
+      if (C.supabaseUrl && C.supabaseAnon) try {
+        salvo = false;
         const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
         const r = await fetch(C.supabaseUrl + '/rest/v1/chama_leads', {
           method: 'POST', signal: ctrl.signal,
-          headers: { apikey: C.supabaseAnon, Authorization: 'Bearer ' + C.supabaseAnon, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          // chave antiga (JWT "eyJ...") vai também no Authorization; a nova (sb_publishable_...) só no apikey
+          headers: Object.assign({ apikey: C.supabaseAnon, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            C.supabaseAnon.startsWith('eyJ') ? { Authorization: 'Bearer ' + C.supabaseAnon } : {}),
           body: JSON.stringify(lead),
         });
         clearTimeout(t);
