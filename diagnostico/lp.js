@@ -5,7 +5,7 @@
 // Deixe vazio ('') o que ainda não existir: nada é carregado.
 const CHAMA_LP = {
   metaPixel: '1133384796234804', // ID do Pixel/Conjunto de dados da Meta, só números. Ex.: '123456789012345'
-  ga4: '',                // Google Analytics 4. Ex.: 'G-XXXXXXXXXX'
+  ga4: 'G-D3Y4EFNJ59',    // Google Analytics 4 (conta Chama Cine, propriedade "Chama Cine Site"). Ex.: 'G-XXXXXXXXXX'
   googleAds: '',          // Google Ads. Ex.: 'AW-123456789'
   googleAdsLead: '',      // Rótulo da conversão "Lead" do Google Ads. Ex.: 'AbCdEfGhIjKlMn'
   whatsapp: '5584996305371',
