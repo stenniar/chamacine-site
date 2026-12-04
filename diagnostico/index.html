@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico gratuito de vídeo, conteúdo e tráfego pago · Chama Cine · Natal/RN</title>
+<meta name="description" content="Filmes publicitários, Reels, conteúdo para redes e tráfego pago com linguagem de cinema. Conte o que você precisa e receba seu diagnóstico pelo WhatsApp.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#161616">
+<meta property="og:title" content="Atenção de cinema que vira venda · Chama Cine">
+<meta property="og:description" content="Vídeo, conteúdo e tráfego pago feitos por uma produtora de cinema. Peça seu diagnóstico.">
+<meta property="og:image" content="https://chamacine.com.br/img/og-chama.jpeg">
+<meta property="og:url" content="https://chamacine.com.br/diagnostico/">
+<meta property="og:type" content="website">
+<link rel="preload" href="../fonts/StretchPro.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="../fonts/Stara-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"StretchPro";src:url("../fonts/StretchPro.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Stara";src:url("../fonts/Stara-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Stara";src:url("../fonts/Stara-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Stara";src:url("../fonts/Stara-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+:root{--vermelho:#EC1600;--vermelho-esc:#c41200;--preto:#111;--grafite:#1d1d1d;--grafite2:#272727;--creme:#FFF7ED;--cinza:#ececec;--linha:rgba(255,247,237,.16);--raio:18px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--preto);color:var(--creme);font:500 17px/1.55 Stara,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.box{width:min(1180px,100% - 40px);margin-inline:auto}
+.display{font-family:StretchPro,Stara,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+.olho{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho)}
+h2.display{font-size:clamp(26px,4.2vw,46px);margin:10px 0 18px}
+.sub{color:rgba(255,247,237,.78);max-width:62ch;margin:0}
+
+/* topo */
+.barra{position:sticky;top:0;z-index:20;background:rgba(17,17,17,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.barra .box{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.barra img{height:34px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--vermelho);color:#fff;font:600 16px/1 Stara,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--vermelho-esc)}.btn:active{transform:scale(.98)}
+.btn:focus-visible,.chip input:focus-visible+span,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+.btn.peq{min-height:42px;padding:0 18px;font-size:14px}
+.btn.claro{background:var(--creme);color:var(--preto)}.btn.claro:hover{background:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:48px 0 64px;background:radial-gradient(120% 80% at 85% 0%,rgba(236,22,0,.35),transparent 60%),var(--preto)}
+.hero .box{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(34px,5.6vw,68px);margin:14px 0 22px}
+.hero h1 em{font-style:normal;color:var(--vermelho)}
+.hero .sub{font-size:19px}
+.provas{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.provas li{display:flex;gap:12px;align-items:flex-start}
+.provas svg{width:22px;height:22px;flex:none;color:var(--vermelho);margin-top:2px}
+.fogo{position:absolute;right:-40px;bottom:-60px;width:260px;opacity:.12;pointer-events:none}
+
+/* formulário */
+.cartao{position:relative;background:var(--creme);color:var(--preto);border-radius:24px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cartao h2{font:900 26px/1.15 Stara,sans-serif;margin:0 0 4px}
+.cartao .mini{font-size:14px;color:#5b5550;margin:0 0 18px}
+.campo{display:block;margin:0 0 14px}
+.campo>span,.grupo legend{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.campo>span i,.grupo legend i{font-style:normal;font-weight:500;color:#7a726b}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #d9cfc3;border-radius:12px;background:#fff;color:var(--preto);font:500 16px Stara,sans-serif}
+textarea{min-height:84px;resize:vertical}
+input[aria-invalid=true]{border-color:var(--vermelho);background:#fff4f2}
+.grupo{border:0;padding:0;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid #d9cfc3;border-radius:999px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.chip input:checked+span{background:var(--preto);border-color:var(--preto);color:var(--creme)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#4d4741;margin:4px 0 16px}
+.aceite input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--vermelho);flex:none}
+.cartao .btn{width:100%;min-height:56px;font-size:17px}
+.erro{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:600;color:var(--vermelho-esc)}
+.selo{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:13px;color:#6b645d}
+.selo svg{width:16px;height:16px}
+.pote{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* seções */
+section{padding:80px 0}
+.dores{background:var(--grafite)}
+.grade{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin-top:34px}
+.dor{background:var(--grafite2);border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+.dor h3,.serv h3,.passo h3,.case h3{font:900 19px/1.25 Stara,sans-serif;margin:0 0 8px}
+.dor p,.serv p,.passo p,.case p{margin:0;color:rgba(255,247,237,.75);font-size:15.5px}
+.dor .tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--vermelho)}
+
+.video{background:var(--vermelho);color:#fff}
+.video .sub{color:rgba(255,255,255,.88)}
+.tela{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.tela video,.tela img{width:100%;height:100%;object-fit:cover}
+.tocar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;border:0;background:rgba(0,0,0,.25);color:#fff;font:600 18px Stara,sans-serif;cursor:pointer}
+.tocar span{display:inline-flex;align-items:center;gap:10px;background:var(--preto);padding:14px 22px;border-radius:999px}
+.tocar svg{width:22px;height:22px}
+
+.servicos{background:var(--preto)}
+.serv{border-top:2px solid var(--vermelho);padding-top:20px}
+.serv img{width:64px;height:64px;object-fit:contain;margin-bottom:14px}
+
+.cases{background:var(--cinza);color:var(--preto)}
+.cases .sub,.cases .case p{color:#4d4741}
+.cases .lista{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+.case{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;background:#fff;border-radius:var(--raio);padding:16px}
+.case img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.case .tipo{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--vermelho);margin-bottom:6px}
+.posters{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:40px;scrollbar-width:thin}
+.posters img{flex:none;width:150px;aspect-ratio:720/1023;object-fit:cover;border-radius:10px;scroll-snap-align:start;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.case .ig{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--vermelho-esc)}
+.cases .nota{font-size:14px;color:#6b645d;margin:6px 0 0}
+
+.passos{background:var(--grafite)}
+.passos .grade{grid-template-columns:repeat(3,1fr)}
+.passo{position:relative;padding:24px;border-radius:var(--raio);background:var(--grafite2);border:1px solid var(--linha)}
+.passo b{display:block;font-family:StretchPro,sans-serif;font-weight:400;font-size:28px;color:var(--vermelho);margin-bottom:12px}
+
+.faq{background:var(--preto)}
+.faq .box{max-width:820px}
+details{border-bottom:1px solid var(--linha);padding:18px 0}
+summary{cursor:pointer;list-style:none;font:600 18px/1.4 Stara,sans-serif;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--vermelho);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:rgba(255,247,237,.75)}
+
+.final{background:var(--vermelho);color:#fff;text-align:center}
+.final h2{margin-inline:auto;max-width:18ch}
+.final .acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.final .btn{background:var(--preto)}.final .btn:hover{background:#000}
+.final .btn.claro{background:var(--creme);color:var(--preto)}
+
+footer{background:#0b0b0b;color:rgba(255,247,237,.6);font-size:14px;padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
+footer .box{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer img{height:28px;width:auto}
+footer a{color:var(--creme)}
+
+/* botão fixo no celular */
+.fixo{display:none}
+
+@media (max-width:980px){
+  .hero .box{grid-template-columns:1fr;gap:34px}
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .cases .lista{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .hero{padding:28px 0 48px}
+  .hero .sub{font-size:17px}
+  .barra .btn{display:none}
+  .grade,.passos .grade{grid-template-columns:1fr}
+  .case{grid-template-columns:96px 1fr;gap:14px;align-items:start}
+  .case img{aspect-ratio:3/4;height:auto}
+  .cartao{padding:24px 18px 20px;border-radius:20px}
+  .fixo{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s ease,opacity .25s ease}
+  .fixo.some{transform:translateY(140%);opacity:0;pointer-events:none}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="box">
+    <a href="../" aria-label="Chama Cine: ir para o site"><img src="../img/logo-chama.svg" alt="Chama" width="110" height="34"></a>
+    <a class="btn peq" href="#diagnostico" data-evento="cta_topo">Pedir diagnóstico</a>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO + FORMULÁRIO ===== -->
+<div class="hero">
+  <div class="box">
+    <div>
+      <span class="olho">Produtora audiovisual · Natal/RN</span>
+      <h1 class="display">Atenção de cinema <em>que vira venda.</em></h1>
+      <p class="sub">Filmes publicitários, Reels, conteúdo para redes e tráfego pago com a linguagem de quem faz cinema. Conte o que você precisa e receba o seu diagnóstico pelo WhatsApp.</p>
+      <ul class="provas">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21.1 7.4 19.7 6z"/></svg><span><b>Um só time</b>, do roteiro ao anúncio no ar: sem juntar três fornecedores.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21.1 7.4 19.7 6z"/></svg><span><b>Produções exibidas no Rio2C, na TV e no cinema</b>: o mesmo acabamento vai para a sua marca.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21.1 7.4 19.7 6z"/></svg><span><b>Conteúdo pensado para vender</b>: criativo, campanha e atendimento conectados.</span></li>
+      </ul>
+    </div>
+
+    <form class="cartao" id="diagnostico" novalidate aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Peça seu diagnóstico</h2>
+      <p class="mini">Leva menos de 1 minuto. A gente responde pelo WhatsApp.</p>
+
+      <label class="campo"><span>Seu nome</span>
+        <input type="text" name="nome" id="f-nome" autocomplete="name" required maxlength="120" placeholder="Como podemos te chamar?">
+      </label>
+      <label class="campo"><span>WhatsApp</span>
+        <input type="tel" name="whatsapp" id="f-whats" autocomplete="tel-national" inputmode="tel" required placeholder="(84) 99999-9999" maxlength="16">
+      </label>
+      <label class="campo"><span>Empresa ou perfil <i>(opcional)</i></span>
+        <input type="text" name="empresa" autocomplete="organization" maxlength="120" placeholder="Ex.: Clínica Sorriso, @seuperfil">
+      </label>
+
+      <fieldset class="grupo">
+        <legend>O que você precisa? <i>(pode marcar mais de um)</i></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="interesse" value="Filme publicitário"><span>Filme publicitário</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Reels e conteúdo"><span>Reels e conteúdo</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Tráfego pago"><span>Tráfego pago</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Gestão de redes"><span>Gestão de redes</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Identidade visual"><span>Identidade visual</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Evento ou projeto especial"><span>Evento / projeto especial</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Ainda não sei"><span>Ainda não sei</span></label>
+        </div>
+      </fieldset>
+
+      <label class="campo"><span>Quanto pensa investir? <i>(opcional)</i></span>
+        <select name="investimento">
+          <option value="">Prefiro conversar antes</option>
+          <option>Até R$ 2 mil</option>
+          <option>De R$ 2 mil a R$ 5 mil</option>
+          <option>De R$ 5 mil a R$ 15 mil</option>
+          <option>Acima de R$ 15 mil</option>
+        </select>
+      </label>
+
+      <label class="pote" aria-hidden="true">Não preencha<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+
+      <label class="aceite"><input type="checkbox" name="aceite" id="f-aceite" required>
+        <span>Concordo em receber o contato da Chama pelo WhatsApp sobre este pedido, conforme a <a href="../privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span>
+      </label>
+
+      <button class="btn" type="submit" id="enviar">Quero meu diagnóstico</button>
+      <p class="erro" id="erro" role="alert"></p>
+      <p class="selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4Zm0 10.9h7c-.5 4.1-3.3 7.8-7 8.9V12H5V6.3l7-3.1v8.7Z"/></svg>Seus dados ficam só com a Chama. Nada de spam.</p>
+    </form>
+  </div>
+  <img class="fogo" src="../img/fogo.png" alt="" loading="lazy">
+</div>
+
+<!-- ===== DORES ===== -->
+<section class="dores" aria-labelledby="t-dores">
+  <div class="box">
+    <span class="olho">Onde as vendas escapam</span>
+    <h2 class="display" id="t-dores">Alguma destas cenas parece com a sua?</h2>
+    <div class="grade">
+      <article class="dor"><h3>Conteúdo que não vira cliente</h3><p>Você posta toda semana, ganha curtidas, mas o WhatsApp não toca com pedidos de verdade.</p><span class="tag">Estratégia + audiovisual</span></article>
+      <article class="dor"><h3>Anúncio no escuro</h3><p>Dinheiro em tráfego pago sem saber qual campanha trouxe venda.</p><span class="tag">Tráfego + dados</span></article>
+      <article class="dor"><h3>Vídeo que parece amador</h3><p>A imagem não mostra o valor do que você vende, e o cliente compara só pelo preço.</p><span class="tag">Filme + direção</span></article>
+      <article class="dor"><h3>Marca sem cara própria</h3><p>Logo, cores e tom de voz que não se diferenciam da concorrência.</p><span class="tag">Identidade visual</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VÍDEO ===== -->
+<section class="video" aria-labelledby="t-video">
+  <div class="box">
+    <span class="olho" style="color:#fff">Produzir está no nosso DNA</span>
+    <h2 class="display" id="t-video">Veja o que a Chama produz</h2>
+    <p class="sub">Um minuto de trabalhos reais: campanhas, Reels, documentários e projetos especiais.</p>
+    <div class="tela">
+      <img src="../video/demonstracao-capa.jpg" alt="" loading="lazy" id="capa-video">
+      <button type="button" class="tocar" id="tocar" data-evento="video_play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Assistir com som</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section class="servicos" aria-labelledby="t-serv">
+  <div class="box">
+    <span class="olho">O que fazemos</span>
+    <h2 class="display" id="t-serv">Do roteiro ao resultado</h2>
+    <p class="sub">Comece por uma frente ou contrate tudo junto. A história atrai, o tráfego leva até as pessoas certas e o atendimento fecha.</p>
+    <div class="grade">
+      <article class="serv"><img src="../img/icone-01.png" alt="" loading="lazy"><h3>Filmes publicitários</h3><p>Vídeos para campanhas com produção de alto nível, do roteiro à finalização.</p></article>
+      <article class="serv"><img src="../img/icone-02.png" alt="" loading="lazy"><h3>Reels e conteúdo</h3><p>Para marcas e profissionais: médicos, advogados, arquitetos, consultores, influenciadores.</p></article>
+      <article class="serv"><img src="../img/icone-06.png" alt="" loading="lazy"><h3>Tráfego pago</h3><p>Campanhas no Instagram, Facebook, TikTok e YouTube para ampliar alcance e conversões.</p></article>
+      <article class="serv"><img src="../img/icone-07.png" alt="" loading="lazy"><h3>Identidade visual</h3><p>Logomarca, branding, manual de marca e aplicações estratégicas.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<section class="cases" aria-labelledby="t-cases">
+  <div class="box">
+    <span class="olho">Portfólio</span>
+    <h2 class="display" id="t-cases">Da marca ao filme que faz vender</h2>
+    <p class="sub">Direção de arte, motion e linguagem de cinema em campanhas comerciais, eventos, séries e documentários.</p>
+    <div class="lista">
+      <article class="case"><img src="../img/cases/buji-bbq.jpeg" alt="Peça do evento Buji BBQ à Beira Mar" loading="lazy" width="541" height="747"><div><div class="tipo">Branding & evento</div><h3>Buji BBQ à Beira Mar</h3><p>Do conceito visual à identidade completa do evento: direção criativa, peças de divulgação e posicionamento da experiência.</p><a class="ig" href="https://www.instagram.com/bujibardapraia/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></article>
+      <article class="case"><img src="../img/cases/bem-leve-marca.jpeg" alt="Personagem 3D da marca Bem Leve Doces Fit" loading="lazy" width="528" height="778"><div><div class="tipo">Identidade & Reels</div><h3>Bem Leve Doces Fit</h3><p>Marca e personagem próprio em 3D para elevar o valor percebido, mais a campanha de Black Friday em vídeo para venda direta pelo link da bio.</p><a class="ig" href="https://www.instagram.com/bemleve_docesfit/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></article>
+    </div>
+    <div class="posters" aria-label="Produções audiovisuais da Chama">
+      <img src="../img/posters/as-aventuras-de-lua.jpg" alt="As Aventuras de Luá" loading="lazy">
+      <img src="../img/posters/cachoeira-yawa.jpg" alt="Cachoeira Yawa" loading="lazy">
+      <img src="../img/posters/cbdeus.jpg" alt="CBDEUS" loading="lazy">
+      <img src="../img/posters/ciencia-ancestral.jpg" alt="Ciência Ancestral" loading="lazy">
+      <img src="../img/posters/ciencia-psicodelica.jpg" alt="Ciência Psicodélica" loading="lazy">
+      <img src="../img/posters/mais-que-futebol.jpg" alt="Mais que Futebol" loading="lazy">
+      <img src="../img/posters/morada-de-negro.jpg" alt="Morada de Negro" loading="lazy">
+      <img src="../img/posters/o-cinema-e-um-sonho.jpg" alt="O Cinema é um Sonho" loading="lazy">
+      <img src="../img/posters/segredo-de-abelha.jpg" alt="Segredo de Abelha" loading="lazy">
+      <img src="../img/posters/aljour-de-senegal.jpg" alt="Aljour de Senegal" loading="lazy">
+      <img src="../img/posters/shane-pahu-yawanawa.jpg" alt="Shane Pahu Yawanawa" loading="lazy">
+      <img src="../img/posters/um-trem-do-oriente.jpg" alt="Um Trem do Oriente" loading="lazy">
+    </div>
+    <p class="nota">Séries, curtas e documentários assinados pela Chama. Arraste para ver.</p>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA ===== -->
+<section class="passos" aria-labelledby="t-passos">
+  <div class="box">
+    <span class="olho">Como funciona</span>
+    <h2 class="display" id="t-passos">3 passos para a sua proposta</h2>
+    <div class="grade">
+      <article class="passo"><b>01</b><h3>Você conta o que precisa</h3><p>Preencha o formulário. Se ainda não sabe o formato, tudo bem: marque “ainda não sei”.</p></article>
+      <article class="passo"><b>02</b><h3>Conversa pelo WhatsApp</h3><p>A gente entende o objetivo, o público e o prazo, e sugere o caminho que faz sentido para o seu momento.</p></article>
+      <article class="passo"><b>03</b><h3>Proposta sob medida</h3><p>Você recebe escopo, cronograma e investimento por escrito, para decidir com calma.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" aria-labelledby="t-faq">
+  <div class="box">
+    <span class="olho">Perguntas</span>
+    <h2 class="display" id="t-faq">Antes de pedir</h2>
+    <details><summary>Preciso já ter roteiro ou ideia pronta?</summary><p>Não. A criação faz parte do trabalho: a gente parte do seu objetivo e monta roteiro, linguagem e formato.</p></details>
+    <details><summary>Vocês cuidam dos anúncios também?</summary><p>Sim. Além de produzir o criativo, a Chama faz a gestão de tráfego pago no Instagram, Facebook, TikTok e YouTube.</p></details>
+    <details><summary>Quanto custa um vídeo?</summary><p>Depende do formato, da equipe e dos dias de gravação. Por isso começamos pelo diagnóstico: depois dele você recebe uma proposta sob medida, sem compromisso.</p></details>
+    <details><summary>Atendem só empresas grandes?</summary><p>Não. Atendemos de profissionais liberais e pequenos negócios a marcas, eventos e projetos institucionais.</p></details>
+  </div>
+</section>
+
+<!-- ===== FINAL ===== -->
+<section class="final" aria-labelledby="t-final">
+  <div class="box">
+    <h2 class="display" id="t-final">Vamos produzir juntos?</h2>
+    <p class="sub" style="margin-inline:auto;color:rgba(255,255,255,.9)">Conte o seu projeto e receba o diagnóstico pelo WhatsApp.</p>
+    <div class="acoes">
+      <a class="btn claro" href="#diagnostico" data-evento="cta_final">Pedir meu diagnóstico</a>
+      <a class="btn" href="https://wa.me/5584996305371?text=Ol%C3%A1%2C%20Chama!%20Vim%20pelo%20an%C3%BAncio%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener" data-evento="whatsapp_direto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="box">
+    <img src="../img/logo-chama.svg" alt="Chama" width="90" height="28">
+    <span>Centro Empresarial Oliveira · Rua José Ribeiro Dantas, 275, sala 107 · Lagoa Nova, Natal/RN</span>
+    <span><a href="../privacidade.html">Política de privacidade</a> · <a href="../">chamacine.com.br</a></span>
+  </div>
+</footer>
+
+<a class="btn fixo" href="#diagnostico" id="fixo" data-evento="cta_fixo">Pedir diagnóstico</a>
+
+<script src="lp.js"></script>
+</body>
+</html>
