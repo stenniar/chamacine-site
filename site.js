@@ -90,7 +90,7 @@
     if (!nome || !msg) { aviso.textContent = 'Preencha pelo menos o nome e a mensagem.'; return; }
     if (email && !/^\S+@\S+\.\S+$/.test(email)) { aviso.textContent = 'Confira o email: parece incompleto.'; return; }
     const texto = `Olá, Chama! Sou ${nome}${email ? ` (${email})` : ''}.${assunto ? `\nAssunto: ${assunto}` : ''}\n\n${msg}`;
-    window.open('https://wa.me/5584991191874?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    window.open('https://wa.me/5584996305371?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     aviso.textContent = 'Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.';
   });
 
