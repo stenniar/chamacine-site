@@ -81,18 +81,65 @@
   document.getElementById('fechar-menu').onclick = fecharMenu;
   painel.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
 
-  // ---------- Formulário → WhatsApp ----------
-  const form = document.getElementById('form'), aviso = document.getElementById('aviso');
-  form.querySelectorAll('input, textarea').forEach(c => c.addEventListener('input', () => c.closest('.campo').classList.toggle('cheio', !!c.value)));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const nome = form.nome.value.trim(), email = form.email.value.trim(), assunto = form.assunto.value.trim(), msg = form.mensagem.value.trim();
-    if (!nome || !msg) { aviso.textContent = 'Preencha pelo menos o nome e a mensagem.'; return; }
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) { aviso.textContent = 'Confira o email: parece incompleto.'; return; }
-    const texto = `Olá, Chama! Sou ${nome}${email ? ` (${email})` : ''}.${assunto ? `\nAssunto: ${assunto}` : ''}\n\n${msg}`;
-    window.open('https://wa.me/5584996305371?text=' + encodeURIComponent(texto), '_blank', 'noopener');
-    aviso.textContent = 'Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.';
+  // ---------- Ano do rodapé sempre atual ----------
+  const ano = document.getElementById('ano'); if (ano) ano.textContent = new Date().getFullYear();
+
+  // ---------- Formulário de captação em 2 etapas ----------
+  // O envio (gravar no banco e abrir a página de obrigado) fica em diagnostico/lp.js; aqui só a troca de etapa.
+  const form = document.getElementById('form');
+  const passo1 = document.getElementById('cl-passo1'), passo2 = document.getElementById('cl-passo2');
+  const etapa = document.getElementById('cl-etapa'), progresso = document.getElementById('cl-progresso'), erroLead = document.getElementById('erro');
+  function irPara(n, focar = true) {
+    passo1.hidden = n !== 1; passo2.hidden = n !== 2;
+    etapa.textContent = `Etapa ${n} de 2`; progresso.style.width = n === 1 ? '50%' : '100%';
+    erroLead.textContent = '';
+    if (n === 2) {
+      const marcados = [...form.querySelectorAll('input[name=interesse]:checked')].map(c => c.parentElement.textContent.trim());
+      document.getElementById('cl-resumo').textContent = `${marcados.join(' · ')}. Agora, para quem mandamos o diagnóstico?`;
+      if (focar) form.nome.focus({ preventScroll: true });
+    } else if (focar) form.querySelector('input[name=interesse]').focus({ preventScroll: true });
+  }
+  document.getElementById('cl-continuar').onclick = () => {
+    if (!form.querySelector('input[name=interesse]:checked')) { erroLead.textContent = 'Marque pelo menos uma opção (ou “Ainda não sei”).'; return; }
+    irPara(2);
+    if (window.chamaEvento) chamaEvento('form_etapa2');
+  };
+  document.getElementById('cl-voltar').onclick = () => irPara(1);
+  irPara(1, false);
+
+  // ---------- Serviços: caixa explicativa ("Saiba mais") ----------
+  const S = window.SERVICOS || [];
+  const servs = [...document.querySelectorAll('.serv')];
+  const janelaServ = document.getElementById('janela-serv');
+  let servAtual = 0;
+  function abrirServ(i) {
+    servAtual = (i + S.length) % S.length; const s = S[servAtual];
+    const icone = servs[servAtual].querySelector('.ico');
+    const img = document.getElementById('s-icone'); img.src = icone.getAttribute('src'); img.alt = '';
+    document.getElementById('s-num').textContent = `Serviço ${String(servAtual + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}`;
+    document.getElementById('s-titulo').textContent = s.titulo;
+    document.getElementById('s-resumo').textContent = s.resumo;
+    const ul = document.getElementById('s-itens'); ul.innerHTML = '';
+    s.itens.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    document.getElementById('s-ideal').textContent = s.ideal;
+    if (!janelaServ.open) janelaServ.showModal();
+    if (window.chamaEvento) chamaEvento('servico_saiba_mais', { servico: s.titulo });
+  }
+  servs.forEach((el, i) => {
+    el.addEventListener('click', () => abrirServ(i));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirServ(i); } });
   });
+  document.getElementById('fechar-serv').onclick = () => janelaServ.close();
+  janelaServ.addEventListener('click', e => { if (e.target === janelaServ) janelaServ.close(); });
+  document.getElementById('s-ant').onclick = () => abrirServ(servAtual - 1);
+  document.getElementById('s-prox').onclick = () => abrirServ(servAtual + 1);
+  // "Quero este serviço": fecha, marca a opção no formulário e leva até o contato
+  document.getElementById('s-pedir').onclick = () => {
+    const alvo = form.querySelector(`input[name=interesse][value="${S[servAtual].interesse}"]`);
+    if (alvo) alvo.checked = true;
+    janelaServ.close(); irPara(1, false);
+    document.getElementById('contato').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   // ---------- Projetos: texto em destaque e janela ----------
   const P = window.PROJETOS;

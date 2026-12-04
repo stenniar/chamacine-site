@@ -60,7 +60,8 @@ const CHAMA_LP = {
   }));
 
   // ======================= PÁGINA DO FORMULÁRIO =======================
-  const form = document.getElementById('diagnostico');
+  // landing: <form id="diagnostico">; home: <form data-lead data-obrigado="diagnostico/obrigado/">
+  const form = document.querySelector('form[data-lead]') || document.getElementById('diagnostico');
   if (form) {
     const erro = document.getElementById('erro'), botao = document.getElementById('enviar');
     const whats = form.whatsapp, nome = form.nome;
@@ -127,7 +128,7 @@ const CHAMA_LP = {
 
       // Mesmo se o banco falhar, o lead não se perde: a página de obrigado leva ao WhatsApp com tudo escrito.
       try { sessionStorage.setItem('chama_lead', JSON.stringify({ nome: lead.nome, empresa: lead.empresa, interesses, investimento: lead.investimento, salvo, novo: true })); } catch {}
-      location.href = 'obrigado/';
+      location.href = form.dataset.obrigado || 'obrigado/';
     });
 
     // vídeo: só baixa quando a pessoa pede (economiza dados no celular)
