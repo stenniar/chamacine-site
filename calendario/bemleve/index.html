@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário Editorial — Bem Leve • Janeiro/2027 — Chama Cine</title>
+<style>
+  :root{
+    --ink:#111111; --ink2:#3d3a35; --red:#E10600; --red-d:#b00500;
+    --paper:#FFFFFF; --card:#FFFFFF; --stone:#F7F5F2; --line:#E5E0D6;
+    --muted:#6f6a61; --text:#1d1a16; --soft:#6f6a60;
+    --green:#1a7f37; --amber:#9a6a00;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  b,strong{font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:#fff;color:var(--text);
+    font-family:var(--sans);font-size:15px;line-height:1.62}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 40px}
+
+  /* ---------- Faixa Chama ---------- */
+  .brand-bar{background:#fff;color:var(--text);padding:26px 22px 22px;border-bottom:2px solid var(--red)}
+  .brand-bar .inner{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .brand-bar svg{width:210px;height:auto;display:block}
+  .brand-slogan{font-size:12.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:16px;line-height:1.6}
+  .brand-slogan b{color:var(--ink);display:block}
+  .client-lockup{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right}
+  .client-lockup img{width:66px;height:66px;object-fit:cover;border-radius:2px;border:1px solid var(--line);display:block}
+  .client-lockup .who{font-size:13px;line-height:1.5;color:var(--muted)}
+  .client-lockup .who b{color:var(--ink);font-size:14px}
+
+  /* ---------- Título ---------- */
+  header.doc{padding:28px 0 8px}
+  .kicker{color:var(--red);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:30px;line-height:1.2;margin:8px 0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .subtitle{font-size:16.5px;color:var(--ink2);max-width:640px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 4px;font-size:13px;color:var(--soft)}
+  .meta b{color:var(--text)}
+  .status{display:inline-block;margin-top:10px;background:transparent;color:var(--ink);
+    font-size:12px;font-weight:600;letter-spacing:.02em;
+    padding:6px 10px;border:1px solid var(--ink);border-radius:2px}
+  .status em{color:var(--red);font-style:normal}
+
+  /* ---------- Seções ---------- */
+  section{margin-top:48px}
+  h2{font-size:19px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin:0 0 6px;padding-top:16px;border-top:2px solid var(--ink)}
+  h2 .num{color:var(--red);font-weight:600;margin-right:10px}
+  .sec-sub{color:var(--soft);font-size:13.5px;margin:0 0 16px}
+  h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:22px 0 8px}
+
+  .idea{background:#fff;color:var(--text);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0;padding:22px;margin-top:14px}
+  .idea .tag{color:var(--red);font-size:12px;font-weight:600;letter-spacing:.02em}
+  .idea p{margin:8px 0 0;font-size:17px;line-height:1.6}
+  .idea p b{color:var(--ink)}
+  .idea small{display:block;margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.5}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px 18px;margin-top:12px}
+  .card p{margin:6px 0}
+  .card ul,.card ol{margin:6px 0;padding-left:20px}
+  .card li{margin:4px 0}
+  .warn{border-left:3px solid var(--red);background:#FDF3F1}
+
+  /* ---------- Grade ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border:1px solid var(--line);background:var(--card)}
+  .post{background:var(--card);border:0;border-bottom:1px solid var(--line);padding:16px 18px;position:relative}
+  .post:nth-child(odd){border-right:1px solid var(--line)}
+  .post .top{display:flex;align-items:baseline;gap:10px}
+  .post .day{font-size:23px;font-weight:600;color:var(--ink);line-height:1}
+  .post .dow{font-size:12px;color:var(--soft)}
+  .post .fmt{margin-left:auto;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--ink);background:#fff;border:1px solid var(--ink);padding:3px 8px;border-radius:2px;white-space:nowrap}
+  .post h3{margin:10px 0 4px;font-size:15px}
+  .post .hook{font-style:italic;color:var(--ink2);margin:6px 0}
+  .post .cta{font-size:13px;margin:6px 0 0}
+  .post .cta b{color:var(--red)}
+  .post .detail{font-size:13px;color:var(--soft);margin:8px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+  .post.sponsored{border-top:3px solid var(--red)}
+  .post.sponsored .fmt{color:var(--red);border-color:var(--red)}
+  .badge{display:inline-block;background:#fff;color:var(--red);border:1px solid var(--red);font-size:11.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:2px;margin-top:10px}
+
+  /* ---------- Tabelas ---------- */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);margin-top:12px;font-size:13.5px}
+  th{background:#fff;color:var(--ink);text-align:left;padding:10px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+  td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{white-space:nowrap;font-weight:600}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .two-col .card{margin-top:0}
+  .two-col h3{margin-top:0}
+  .two-col ul{padding-left:18px}
+  .two-col li{font-size:13.5px}
+
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:26px;position:relative;margin:8px 0;font-size:14px}
+  .check li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border:1.5px solid var(--red)}
+
+  /* ---------- Rodapé de aprovação ---------- */
+  .approval{margin-top:44px;border:2px solid var(--ink);border-radius:0}
+  .approval .head{background:#fff;color:var(--ink);padding:16px 20px;border-bottom:2px solid var(--red)}
+  .approval .head b{font-size:16px}
+  .approval .head span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .approval .body{padding:18px 20px;background:var(--card)}
+  .approval .body p{margin:6px 0}
+  .sign{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px}
+  .sign .line{flex:1 1 220px}
+  .sign .line span{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--soft)}
+  .contacts{margin-top:14px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+  .contacts b{color:var(--text)}
+
+  .print-btn{position:fixed;right:16px;bottom:16px;background:var(--red);color:#fff;border:1px solid var(--red-d);border-radius:2px;
+    padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer}
+
+  @media (max-width:640px){
+    .grid,.two-col{grid-template-columns:1fr}
+    .post:nth-child(odd){border-right:0}
+    h1{font-size:24px}
+    .brand-bar svg{width:170px}
+    .client-lockup{margin-left:0;text-align:left}
+    .brand-slogan{border-left:0;padding-left:0}
+    table{font-size:12.5px}
+    td:first-child{white-space:normal}
+  }
+  @media print{
+    body{background:#fff;background-image:none}
+    .print-btn{display:none}
+    .post,.card,.approval{break-inside:avoid}
+    section{break-inside:avoid-page}
+    .wrap{max-width:100%;padding:0}
+  }
+
+  /* ---------- Barra de edição ---------- */
+  #toolbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#fff;color:var(--ink);
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+  #toolbar .tb-title{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}
+  .tb-btn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:8px 14px;
+    font-size:13.5px;font-weight:600;cursor:pointer}
+  .tb-btn.primary{background:#fff;color:var(--red);border:1px solid var(--red)}
+  .tb-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  #save-status{margin-left:auto;font-size:12px;color:var(--muted)}
+  body.has-toolbar{padding-top:56px}
+  @media (max-width:640px){
+    body.has-toolbar{padding-top:104px}
+    #save-status{margin-left:0;width:100%}
+  }
+
+  /* ---------- Modo edição ---------- */
+  body.editing [contenteditable]{outline:1.5px dashed var(--red);outline-offset:3px;border-radius:2px;cursor:text}
+  body.editing [contenteditable]:hover{outline-style:solid}
+  body.editing [contenteditable]:focus{outline:2px solid var(--red);background:#fff8f6}
+  .post-tools{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  body.editing .post-tools{display:flex}
+  .post[data-status]:not([data-status=""]) .post-tools{display:flex}
+  .status-badge{display:none;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 8px;border:1px solid currentColor;border-radius:2px;background:transparent}
+  .post[data-status="aprovado"] .status-badge{display:inline-block;color:var(--green)}
+  .post[data-status="ajustar"] .status-badge{display:inline-block;color:var(--amber)}
+  .post[data-status="excluir"] .status-badge{display:inline-block;color:var(--red)}
+  .status-ctrl{display:none;gap:6px;flex-wrap:wrap}
+  body.editing .status-ctrl{display:inline-flex}
+  .status-ctrl button{border:1px solid var(--line);background:#fff;border-radius:2px;
+    padding:4px 10px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+  .status-ctrl button:hover{border-color:var(--ink)}
+  .remove-post{display:none;border:0;background:transparent;color:var(--red);
+    font-size:12px;font-weight:600;cursor:pointer;padding:4px 6px}
+  body.editing .remove-post{display:inline-block}
+  .post.excluded{opacity:.55}
+  .post.excluded h3,.post.excluded .hook{text-decoration:line-through}
+  #add-post{display:none;margin-top:12px;width:100%;border:2px dashed var(--line);background:transparent;
+    border-radius:2px;padding:12px;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer}
+  #add-post:hover{border-color:var(--red);color:var(--red)}
+  body.editing #add-post{display:block}
+  #decisions-notes{min-height:90px}
+  #decisions-notes:empty::before{content:attr(data-placeholder);color:var(--soft);font-style:italic}
+  @media print{
+    #toolbar,.status-ctrl,.remove-post,#add-post{display:none!important}
+    body.has-toolbar{padding-top:0}
+    .post.excluded{display:none}
+    body.editing [contenteditable]{outline:none!important}
+  }
+</style>
+</head>
+<body class="has-toolbar">
+<div id="toolbar">
+  <span class="tb-title">Calendário Bem Leve — Jan/2027</span>
+  <button type="button" class="tb-btn primary" id="edit-toggle" data-act="edit-toggle">Editar</button>
+  <button type="button" class="tb-btn" data-act="export-final">Salvar versão final</button>
+  <button type="button" class="tb-btn ghost" data-act="discard-draft">Descartar edições</button>
+  <span id="save-status"></span>
+</div>
+
+<!-- ======== FAIXA CHAMA ======== -->
+<div class="brand-bar">
+  <div class="inner">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="182.5 205.8 476.7 148.9" role="img" aria-label="Chama Cine"><path fill-rule="nonzero" fill="#E91708" fill-opacity="1" d="M 251.023438 335.957031 L 251.023438 224.503906 L 232.277344 205.753906 L 232.277344 233.71875 L 206.5 222.839844 L 217.28125 249.375 L 188.640625 249.375 L 208.417969 269.15625 L 182.519531 279.6875 L 208.898438 290.820312 L 188.652344 311.074219 L 216.621094 311.074219 L 205.746094 336.835938 L 232.277344 326.0625 L 232.277344 354.695312 Z M 251.023438 335.957031 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 275.078125 347.898438 C 270.671875 347.652344 266.96875 346.03125 263.96875 343.03125 C 260.96875 340.035156 259.46875 336.390625 259.46875 332.105469 L 259.46875 228.34375 C 259.46875 223.9375 261 220.203125 264.0625 217.144531 C 267.121094 214.082031 270.855469 212.550781 275.261719 212.550781 C 279.789062 212.796875 283.527344 214.417969 286.464844 217.417969 C 289.402344 220.417969 290.875 224.0625 290.875 228.34375 L 290.875 261.585938 L 282.425781 261.585938 L 282.425781 228.34375 C 282.425781 226.386719 281.71875 224.671875 280.3125 223.203125 C 278.90625 221.734375 277.21875 221 275.261719 221 C 273.179688 221 271.433594 221.734375 270.027344 223.203125 C 268.621094 224.671875 267.917969 226.386719 267.917969 228.34375 L 267.917969 332.105469 C 267.917969 334.066406 268.621094 335.75 270.027344 337.15625 C 271.433594 338.5625 273.179688 339.265625 275.261719 339.265625 C 277.21875 339.265625 278.90625 338.5625 280.3125 337.15625 C 281.71875 335.75 282.425781 334.066406 282.425781 332.105469 L 282.425781 298.683594 L 290.875 298.683594 L 290.875 332.105469 C 290.875 336.390625 289.339844 340.09375 286.28125 343.214844 C 283.21875 346.339844 279.488281 347.898438 275.078125 347.898438 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 353.128906 345.695312 L 334.027344 345.695312 L 334.027344 287.664062 L 319.886719 287.664062 L 319.886719 345.695312 L 300.789062 345.695312 L 300.789062 214.570312 L 319.886719 214.570312 L 319.886719 272.789062 L 334.027344 272.789062 L 334.027344 214.570312 L 353.128906 214.570312 Z M 353.128906 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 397.199219 303.640625 L 390.222656 227.058594 L 389.121094 227.058594 L 382.140625 303.640625 Z M 420.15625 345.695312 L 400.875 345.695312 L 398.484375 318.515625 L 380.855469 318.515625 L 378.46875 345.695312 L 359.183594 345.695312 L 375.53125 214.570312 L 403.996094 214.570312 Z M 420.15625 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 534.75 345.695312 L 505.183594 345.695312 L 505 265.074219 L 504.265625 264.890625 L 489.386719 333.207031 L 469.371094 333.207031 L 454.496094 265.074219 L 453.578125 265.257812 L 453.394531 345.695312 L 423.824219 345.695312 L 430.804688 214.570312 L 462.210938 214.570312 L 478.921875 298.867188 L 479.65625 298.867188 L 496.367188 214.570312 L 527.769531 214.570312 Z M 534.75 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 604.351562 284.542969 L 601.042969 228.160156 L 596.453125 228.160156 L 593.148438 284.542969 Z M 659.261719 345.695312 L 607.839844 345.695312 L 606.1875 318.515625 L 591.3125 318.515625 L 589.660156 345.695312 L 538.238281 345.695312 L 558.621094 214.570312 L 638.875 214.570312 Z M 659.261719 345.695312 "/></svg>
+    <div class="brand-slogan"><b>Chama Cine</b>Núcleo de Comunicação<br>e Tecnologia em Vendas</div>
+    <div class="client-lockup">
+      <div class="who"><b>Bem Leve</b><br>Doces Fit · Natal/RN<br>@bemleve_docesfit</div>
+      <img src="data:image/jpeg;base64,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" alt="Logo Bem Leve">
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ======== TÍTULO ======== -->
+<header class="doc">
+  <div class="kicker">Chama Cine · Planejamento de conteúdo</div>
+  <h1>Calendário Editorial — Janeiro/2027</h1>
+  <p class="subtitle">Bem Leve • Doces Fit — 14 posts no mês, 3x por semana, com a permissão como ideia-mãe.</p>
+  <div class="meta">
+    <span>Perfil: <b>@bemleve_docesfit</b></span>
+    <span>Período: <b>01 a 31/01/2027</b></span>
+    <span>Elaborado: <b>10/12/2026</b></span>
+    <span>Revisado: <b>10/12/2026</b></span>
+  </div>
+  <div class="meta">
+    <span>Método: <b>MOOD — Método de Over Oferta Digital Chama Cine</b></span>
+    <span>Cadência: <b>seg / qua / sex, 12:30 ou 18:30</b></span>
+    <span>CTA único: <b>“Faça seu pedido”</b></span>
+  </div>
+  <span class="status">Aguardando aprovação — <em>nada publicado, enviado ou patrocinado</em></span>
+</header>
+
+<!-- ======== IDEIA-MÃE ======== -->
+<section>
+  <div class="idea">
+    <div class="tag">Ideia-mãe de janeiro — Permissão</div>
+    <p>O que a Bem Leve vende é a <b>permissão</b>: pode comer um doce, saciar a vontade sem culpa, <b>bem leve como tem que ser</b>.</p>
+    <small>Sem glúten e sem lactose NÃO ficam em evidência — são informação de apoio, nunca o gancho nem o headline. No máximo aparecem como detalhe na legenda ou em texto pequeno na tela. Todo post de janeiro abre com vontade, momento e prazer; a restrição, se aparecer, vem depois, como detalhe. Direção validada pela Danny em 10/12/2026.</small>
+  </div>
+</section>
+
+<!-- ======== REGRA ZERO ======== -->
+<section>
+  <h2><span class="num">01</span>Regra Zero — o que o perfil já mostrou</h2>
+  <p class="sec-sub">Base de todo o calendário. Dados verificados do perfil em 10/12/2026: 2.609 seguidores, 217 seguindo, 71 posts. Bio: “Bem Leve, como deve ser. Sobremesas deliciosas, 100% livres de culpa! Zero açúcar e com ingredientes do bem. Saudável de verdade. Peça no link”. Link: linktr.ee/Bemlevedocesfit (“Peça Aqui!”). Amostra recente (set–dez/2026): fotos e carrosséis de produto publicados de madrugada (04h–10h), 8–30 Likes, 0–4 Comments. Saves e Shares não são públicos em perfil de terceiros — a análise usa os sinais públicos e é provisória; para completar a Regra Zero, pedir à Hiliane os prints de insights dos últimos 30 posts.</p>
+  <div class="two-col">
+    <div class="card">
+      <h3>5 padrões para REPETIR</h3>
+      <ol>
+        <li><b>Número concreto no gancho</b> — “28,2 calorias” (27/11: 27 Likes, 3 Comments) foi o melhor post de produto da amostra. Número específico vence adjetivo genérico.</li>
+        <li><b>Vídeo com cupom e CTA claro</b> — vídeo com cupom BEALEVE (10/11: 30 Likes, 26 Comments) teve o maior volume de comentários da amostra. Oferta + caminho de pedido funcionam.</li>
+        <li><b>“Prazer sem culpa” como promessa</b> — vídeo “PRAZER SEM CULPA EXISTE” (10/09: 156 Likes, 29 Comments). É a promessa central da marca e o post de vídeo mais forte do período.</li>
+        <li><b>História real com rosto</b> — post institucional de mulheres empreendedoras (19/11: 173 Likes, 28 Comments). Gente real engaja mais que produto sozinho.</li>
+        <li><b>Esporte e comunidade</b> — carrossel Hyrox (13/05: 240 Likes, 22 Comments), o melhor post do perfil. O público da Bem Leve vive em academia, corrida e vida ativa.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>3 padrões para PARAR</h3>
+      <ol>
+        <li><b>Foto só de produto, de madrugada, sem CTA</b> — posts entre 04h e 10h, sem gancho e sem pedido, ficam entre 8 e 30 Likes e 0 a 4 Comments. Produto sem contexto e sem horário de pico não vende.</li>
+        <li><b>Texto genérico sem gatilho</b> — legendas reflexivas sem número, sem prova e sem motivo para salvar ou comentar. Informação sem intenção não distribui.</li>
+        <li><b>Rajada e sumiço</b> — períodos de posts seguidos e depois semanas sem nada. O algoritmo e o público esquecem quem some.</li>
+      </ol>
+      <p style="font-size:13px;color:var(--soft)">Referência de formato: @kaledobem (32.249 seguidores, 723 posts) — produto como herói em close; ocasiões e sazonalidade; histórias reais e da fundadora; CTA de delivery em todo post; gatilhos de comentário; eventos e comunidade. Divergência deliberada: no Kale, “sem glúten / sem açúcar / sem lactose” vem na frente; na Bem Leve, a restrição NÃO é o headline — a ideia-mãe é a permissão. Do Kale, a Bem Leve toma o formato, não a hierarquia da mensagem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== GRADE ======== -->
+<section>
+  <h2><span class="num">02</span>Grade do mês — 14 posts</h2>
+  <p class="sec-sub">Segundas, quartas e sextas, às 12:30 ou 18:30 (horários de pico: almoço e fim de tarde). 13 posts fixos + 1 bônus (Dia da Gula). Stories de apoio em todos os dias de post (bastidor, enquete, repost de quem marcou) — Stories não contam como post do feed. Os 5 vídeos saem como post e vão para patrocínio (conversão para WhatsApp ou Direct, só Instagram), dentro do investimento inicial de R$ 300,00 alinhado em 08/12/2026. A divisão da verba entre os 5 vídeos é definida pela Danny antes do primeiro impulsionamento.</p>
+  <div class="grid">
+
+    <article class="post">
+      <div class="top"><span class="day">01/01</span><span class="dow">sex</span><span class="fmt">Carrossel</span></div>
+      <h3>Ano Novo — “2027 começa leve”</h3>
+      <p class="hook">“O primeiro doce do ano não precisa pesar na consciência.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 18:30</p>
+      <p class="detail">Recomeço — o público decide os hábitos do ano. 3 cards: “2027 começa leve”; a promessa da marca em uma frase; os 3 doces mais pedidos para começar o ano. Fotos da pasta do Drive (acesso a confirmar).</p>
+    </article>
+
+    <article class="post sponsored">
+      <div class="top"><span class="day">04/01</span><span class="dow">seg</span><span class="fmt">Reel · Vídeo 1</span></div>
+      <h3>Permissão: pode comer doce sem açúcar</h3>
+      <p class="hook">“Zero açúcar — e pode comer sem culpa. O sabor? Prova que é mentira.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Patrocinado</p>
+      <span class="badge">Patrocinado — Prioridade</span>
+      <p class="detail">Roteiro completo na seção 03. Primeiro impulsionamento do mês.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">06/01</span><span class="dow">qua</span><span class="fmt">Carrossel</span></div>
+      <h3>Dia de Reis + Dia da Gratidão</h3>
+      <p class="hook">“A gente só existe porque você pediu de novo.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 12:30</p>
+      <p class="detail">Gratidão gera comentário e vínculo. Agradecimento aos clientes de 2026, com foto da Hiliane e dos produtos; pergunta no final: “qual doce te acompanhou em 2026?”.</p>
+    </article>
+
+    <article class="post sponsored">
+      <div class="top"><span class="day">08/01</span><span class="dow">sex</span><span class="fmt">Reel · Vídeo 2</span></div>
+      <h3>Permissão: a vontade que bate depois do almoço</h3>
+      <p class="hook">“Bateu a vontade de um doce depois do almoço? Pode comer.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Patrocinado</p>
+      <span class="badge">Patrocinado — Prioridade</span>
+      <p class="detail">Roteiro completo na seção 03.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">11/01</span><span class="dow">seg</span><span class="fmt">Carrossel</span></div>
+      <h3>Janeiro Branco — prazer sem culpa</h3>
+      <p class="hook">“Comer bem também é cuidar da cabeça.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 18:30</p>
+      <p class="detail">Saúde mental e bem-estar — o tema do mês. 3 cards curtos: culpa não emagrece; prazer faz parte do plano; doce pode ser aliado.</p>
+    </article>
+
+    <article class="post sponsored">
+      <div class="top"><span class="day">13/01</span><span class="dow">qua</span><span class="fmt">Reel · Vídeo 3</span></div>
+      <h3>Permissão: você merece um doce</h3>
+      <p class="hook">“Você merece um doce. Sem culpa, sem negociação.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Patrocinado</p>
+      <span class="badge">Patrocinado — Prioridade</span>
+      <p class="detail">Roteiro completo na seção 03.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">15/01</span><span class="dow">sex</span><span class="fmt">Carrossel</span></div>
+      <h3>Veraneio — Bem Leve vai pra praia?</h3>
+      <p class="hook">“Verão em Pirangi pede doce gelado. Adivinha quem vai estar lá?”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 12:30</p>
+      <p class="detail">Sondagem do itinerante de Pirangi (estudo alinhado em 08/12). Enquete nos Stories + carrossel “doce gelado na praia” — perguntar onde o público quer encontrar a Bem Leve no verão. Não afirmar que vai acontecer; é sondagem.</p>
+    </article>
+
+    <article class="post sponsored">
+      <div class="top"><span class="day">18/01</span><span class="dow">seg</span><span class="fmt">Reel · Vídeo 4</span></div>
+      <h3>Permissão: 28,2 calorias, pode comer</h3>
+      <p class="hook">“28,2 calorias. Menos que uma maçã. Pode comer sem culpa.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Patrocinado</p>
+      <span class="badge">Patrocinado — Prioridade</span>
+      <p class="detail">Roteiro completo na seção 03. Maior potencial de distribuição pelo número concreto.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">20/01</span><span class="dow">qua</span><span class="fmt">Carrossel</span></div>
+      <h3>O que tem dentro? — ingredientes</h3>
+      <p class="hook">“Você sabe o que tem no seu doce? Aqui, tudo na mesa.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 12:30</p>
+      <p class="detail">Transparência — o público fit lê rótulo. O que vai (e o que não vai) nos doces: xilitol, bebida vegetal, sem gorduras totais. Aproveita o Dia do Farmacêutico (20/01) como gancho de saúde.</p>
+    </article>
+
+    <article class="post sponsored">
+      <div class="top"><span class="day">22/01</span><span class="dow">sex</span><span class="fmt">Reel · Vídeo 5</span></div>
+      <h3>Permissão: doce de verdade, pode comer</h3>
+      <p class="hook">“Doce de verdade. Pode comer.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Patrocinado</p>
+      <span class="badge">Patrocinado — Prioridade</span>
+      <p class="detail">Roteiro completo na seção 03.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">25/01</span><span class="dow">seg</span><span class="fmt">Carrossel</span></div>
+      <h3>Volta às aulas — lancheira sem culpa</h3>
+      <p class="hook">“A lancheira do seu filho pode ser doce sem ser açúcar.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 18:30</p>
+      <p class="detail">Mães e pais organizando a rotina — lancheira é dor real no fim de janeiro. 3 ideias de lanche sem açúcar para a semana escolar.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">26/01</span><span class="dow">ter</span><span class="fmt">Reel · Bônus</span></div>
+      <h3>Dia da Gula — sem culpa</h3>
+      <p class="hook">“Hoje é Dia da Gula. E a gente comemora sem culpa.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 12:30</p>
+      <p class="detail">A data perfeita para a marca — “gula sem culpa”. Close dos doces + texto curto. Se performar acima da média do mês, avaliar patrocínio com verba remanescente.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">27/01</span><span class="dow">qua</span><span class="fmt">Reel ou carrossel</span></div>
+      <h3>História real — por que a Bem Leve existe</h3>
+      <p class="hook">“A Bem Leve nasceu porque a Hiliane não aceitava escolher entre doce e saúde.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 18:30</p>
+      <p class="detail">Rosto e história — o padrão que mais engajou no perfil. Hiliane conta em 30–40 segundos por que criou a Bem Leve.</p>
+    </article>
+
+    <article class="post">
+      <div class="top"><span class="day">29/01</span><span class="dow">sex</span><span class="fmt">Carrossel</span></div>
+      <h3>Fechamento do mês — os favoritos de janeiro</h3>
+      <p class="hook">“Os 5 doces que Natal mais pediu em janeiro.”</p>
+      <p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 18:30</p>
+      <p class="detail">Prova social + CTA de pedido. Os doces mais pedidos em janeiro (números reais do mês — a preencher com os dados da Hiliane antes de publicar) + “faça seu pedido”.</p>
+    </article>
+
+  </div>
+  <button type="button" id="add-post" data-act="add-post">+ Adicionar post</button>
+</section>
+
+<!-- ======== VÍDEOS ======== -->
+<section>
+  <h2><span class="num">03</span>Os 5 vídeos — prioridade de produção</h2>
+  <p class="sec-sub">Regra para os 5: 30–45 segundos, vertical 9:16, produto como herói em close. A ideia-mãe é a PERMISSÃO — pode comer, sacia a vontade, sem culpa, bem leve como tem que ser. Cada vídeo vende um momento de permissão; os diferenciais (zero açúcar, 28,2 calorias, ingredientes do bem, sem glúten, sem lactose) são informação de apoio, nunca o gancho nem o headline. Sem glúten e sem lactose aparecem no máximo como detalhe na legenda ou em texto pequeno na tela. Todos terminam assinados com <b>“Bem Leve, como deve ser. Faça seu pedido.”</b> — na tela final e na legenda. Todos saem como post e vão para patrocínio (Instagram, conversão para WhatsApp ou Direct).</p>
+
+  <div class="card warn">
+    <p><b>Atenção — checagem factual antes de gravar:</b> a direção (permissão) está validada pela Danny (10/12/2026). O que ainda precisa de checagem é se TODOS os produtos (ou os dos vídeos) são sem glúten e sem lactose. Se algum produto não for, o roteiro não pode afirmar — o apoio vira só o que for verdade para aquele doce. Ajustar o roteiro ao fato real; não gravar com informação não confirmada.</p>
+  </div>
+
+  <div class="card">
+    <h3>Vídeo 1 — Permissão: pode comer doce sem açúcar · 04/01 (seg) — produzir em 1º lugar</h3>
+    <p><b>Gancho (0–3 s):</b> close do doce sendo partido + texto na tela: “Zero açúcar — e pode comer sem culpa. O sabor? Prova que é mentira.”</p>
+    <p><b>Desenvolvimento:</b> mostrar o doce, Hiliane ou locução curta: a vontade bateu, pode comer — adoçado com xilitol, não com açúcar, e o doce continua doce. Um corte rápido de alguém provando e reagindo.</p>
+    <p><b>Fechamento:</b> “Bem Leve, como deve ser. Faça seu pedido.” — link na bio.</p>
+    <p><b>Patrocínio:</b> sim — primeiro impulsionamento do mês.</p>
+  </div>
+
+  <div class="card">
+    <h3>Vídeo 2 — Permissão: a vontade que bate depois do almoço · 08/01 (sex) — produzir em 2º lugar</h3>
+    <p><b>Gancho (0–3 s):</b> “Bateu a vontade de um doce depois do almoço? Pode comer.” — close do doce na mesa, garfo entrando.</p>
+    <p><b>Desenvolvimento:</b> o momento: almoço acabou, a vontade chegou — e não precisa negociar com a culpa. Mostrar a empada ou o bolo sendo servido, alguém comendo com prazer, sem pressa. Locução curta: “a vontade não é o problema — é o sinal de que você merece um doce.”</p>
+    <p><b>Apoio (texto pequeno na tela ou detalhe na legenda, nunca o gancho):</b> sem glúten.</p>
+    <p><b>Fechamento:</b> “Bem Leve, como deve ser. Faça seu pedido.” — link na bio. <b>Patrocínio:</b> sim.</p>
+  </div>
+
+  <div class="card">
+    <h3>Vídeo 3 — Permissão: você merece um doce · 13/01 (qua) — produzir em 3º lugar</h3>
+    <p><b>Gancho (0–3 s):</b> “Você merece um doce. Sem culpa, sem negociação.” — close do creme de avelã ou do doce de leite sendo servido.</p>
+    <p><b>Desenvolvimento:</b> o momento: o dia foi longo, o doce é o prêmio — não a transgressão. Mostrar a colherada cremosa, o prazer de comer sem pensar duas vezes. Locução curta: “não é exagero, não é deslize — é um doce que cabe na sua rotina, bem leve como tem que ser.”</p>
+    <p><b>Apoio (texto pequeno na tela ou detalhe na legenda, nunca o gancho):</b> sem lactose.</p>
+    <p><b>Fechamento:</b> “Bem Leve, como deve ser. Faça seu pedido.” — link na bio. <b>Patrocínio:</b> sim.</p>
+  </div>
+
+  <div class="card">
+    <h3>Vídeo 4 — Permissão: 28,2 calorias, pode comer · 18/01 (seg) — produzir em 4º lugar</h3>
+    <p><b>Gancho (0–3 s):</b> “28,2 calorias. Menos que uma maçã. Pode comer sem culpa.” — número grande na tela.</p>
+    <p><b>Desenvolvimento:</b> mostrar o doce da “28,2 calorias” (post de 27/11, o melhor de produto da amostra); comparar com um doce comum; locução: a vontade saciada sem estourar o dia — permissão com número, não com promessa.</p>
+    <p><b>Fechamento:</b> “Bem Leve, como deve ser. Faça seu pedido.” — link na bio.</p>
+    <p><b>Patrocínio:</b> sim — maior potencial de distribuição pelo número concreto (padrão que mais funcionou no perfil).</p>
+  </div>
+
+  <div class="card">
+    <h3>Vídeo 5 — Permissão: doce de verdade, pode comer · 22/01 (sex) — produzir em 5º lugar</h3>
+    <p><b>Gancho (0–3 s):</b> “Doce de verdade. Pode comer.” — close dos ingredientes de verdade entrando na receita.</p>
+    <p><b>Desenvolvimento:</b> bastidor da produção, mãos na massa — bebida vegetal, xilitol, sem gorduras totais; locução curta: o que entra no doce é o que a Hiliane comeria. Não tem gosto de dieta porque não é dieta — é doce de verdade, bem leve como tem que ser.</p>
+    <p><b>Fechamento:</b> “Bem Leve, como deve ser. Faça seu pedido.” — link na bio. <b>Patrocínio:</b> sim.</p>
+  </div>
+</section>
+
+<!-- ======== DATAS ======== -->
+<section>
+  <h2><span class="num">04</span>Datas importantes de janeiro — e o porquê para a Bem Leve</h2>
+  <p class="sec-sub">Datas verificadas em calendários de 2027 (Metricool, FuturaIM, Simpliers) em 10/12/2026.</p>
+  <table>
+    <thead><tr><th>Data</th><th>O que é</th><th>Por que importa para a Bem Leve</th></tr></thead>
+    <tbody>
+      <tr><td>01/01 (sex)</td><td>Ano Novo / Confraternização Universal</td><td>Recomeços: o público decide os hábitos do ano. “Começar leve” é a promessa da marca.</td></tr>
+      <tr><td>Mês todo</td><td>Janeiro Branco (saúde mental e bem-estar)</td><td>O mês inteiro é sobre bem-estar sem culpa — exatamente o território da Bem Leve. Base do post de 11/01.</td></tr>
+      <tr><td>04/01 (seg)</td><td>Primeira segunda-feira do ano</td><td>Dia clássico de “começar na segunda”. Lançamento do Vídeo 1 nesse dia.</td></tr>
+      <tr><td>06/01 (qua)</td><td>Dia de Reis + Dia da Gratidão</td><td>Gratidão aos clientes: vínculo, comentários e prova social.</td></tr>
+      <tr><td>08/01 (sex)</td><td>Dia do Fotógrafo</td><td>Gancho para mostrar as fotos novas da capela da Chama — o material que a marca merece.</td></tr>
+      <tr><td>11/01 (seg)</td><td>Dia Internacional do Obrigado</td><td>Reforço de gratidão e vínculo (se o post de 06/01 for curto, este é o reserva).</td></tr>
+      <tr><td>15–31/01</td><td>Verão / veraneio em Pirangi</td><td>Temporada de praia: doce gelado, lanche de praia, venda itinerante (sondagem no post de 15/01).</td></tr>
+      <tr><td>20/01 (qua)</td><td>Dia do Farmacêutico</td><td>Gancho de saúde e confiança para o carrossel de ingredientes.</td></tr>
+      <tr><td>24/01 (dom)</td><td>Dia Internacional da Educação</td><td>Semana da volta às aulas — contexto do post de 25/01.</td></tr>
+      <tr><td>25–31/01</td><td>Volta às aulas</td><td>Lancheira sem culpa: dor real de mães e pais no fim do mês.</td></tr>
+      <tr><td>26/01 (ter)</td><td>Dia da Gula</td><td>A data perfeita para a marca: “gula sem culpa”. Post bônus do mês.</td></tr>
+      <tr><td>30/01 (sáb)</td><td>Dia da Saudade</td><td>Opcional para Stories: “que doce te dá saudade?” — enquete leve.</td></tr>
+      <tr><td>31/01 (dom)</td><td>Dia Mundial do Croissant</td><td>Opcional para Stories: brincadeira com versão fit de croissant, se existir no cardápio.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======== NÃO COLOCAR / ADICIONAR ======== -->
+<section>
+  <h2><span class="num">05</span>O que NÃO colocar mais — e o que PRECISA ser adicionado</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>O que NÃO colocar mais nos cronogramas</h3>
+      <ol>
+        <li><b>Foto só de produto, sem gancho e sem CTA.</b> O perfil já provou que não funciona: 8–30 Likes, 0–4 Comments. Todo post precisa de um motivo para parar, salvar ou pedir.</li>
+        <li><b>Post de madrugada (04h–10h).</b> O público da Bem Leve não está no Instagram nesse horário. Horários do cronograma: 12:30 ou 18:30.</li>
+        <li><b>Texto genérico ou reflexivo sem número, sem prova e sem pedido.</b> “Comer bem é importante” não diz nada para quem nunca ouviu falar da marca. Cada post entrega um fato concreto (caloria, ingrediente, sabor, história).</li>
+        <li><b>Semanas sem postar.</b> A cadência fixa (seg/qua/sex) existe para acabar com os sumiços. Se faltar material numa semana, vale repostar um campeão antigo com gancho novo — nunca sumir.</li>
+        <li><b>Datas comemorativas aleatórias sem relação com a marca.</b> Só entram datas que vendem o território da Bem Leve (recomeço, bem-estar, gula, volta às aulas). Dia do Leitor, Dia do Astronauta e similares ficam fora.</li>
+        <li><b>Rótulos como conteúdo ou promessa.</b> Rótulos são só uma possibilidade levantada no alinhamento, não definida. Não entram no calendário até a Hiliane decidir.</li>
+        <li><b>Promessa de resultado de saúde.</b> Nada de “emagrece”, “cura” ou “detox”. O território é prazer sem culpa — não promessa médica.</li>
+        <li><b>Restrição como headline.</b> “Sem glúten” ou “sem lactose” como título, gancho ou texto grande do post. Restrição é informação de apoio — nunca a promessa. A promessa é a permissão.</li>
+        <li><b>Falar de dieta ou restrição antes de falar de prazer.</b> O post abre com vontade, momento e prazer; a restrição, se aparecer, vem depois, como detalhe na legenda ou em texto pequeno na tela. Quem começa falando de restrição vende dieta — e a Bem Leve vende permissão.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>O que PRECISA ser adicionado (e não tinha)</h3>
+      <ol>
+        <li><b>Permissão como ideia-mãe de janeiro</b> — todos os posts vendem “pode comer, sacia a vontade, sem culpa, bem leve como tem que ser”. A permissão é o gancho; os diferenciais (zero açúcar, 28,2 calorias, ingredientes do bem, sem glúten, sem lactose) são o apoio.</li>
+        <li><b>Ganchos de vontade e momento</b> — “bateu a vontade”, “depois do almoço”, “você merece um doce” — em vez de ganchos de restrição (“sem glúten”, “sem lactose”).</li>
+        <li><b>Vídeo como formato principal</b> — os 5 vídeos + o Reel do Dia da Gula. O perfil é quase só foto; o vídeo é o formato que mais distribui e o que a referência usa para vender.</li>
+        <li><b>Prova com números em todo post de produto</b> — calorias, quantidade, comparação. O “28,2 calorias” é o exemplo do que repetir.</li>
+        <li><b>Um só CTA, sempre: “Faça seu pedido”</b> — igual em todos os posts, com o caminho (link na bio → WhatsApp ou Direct) sempre visível.</li>
+        <li><b>Horários de pico fixos (12:30 / 18:30)</b> — fim do improviso de madrugada.</li>
+        <li><b>Sazonalidade e ocasião</b> — Ano Novo, Janeiro Branco, veraneio, volta às aulas, Dia da Gula. O conteúdo conversa com o que o público está vivendo naquela semana.</li>
+        <li><b>Histórias reais e rosto da Hiliane</b> — fundadora e clientes reais, no padrão que mais engajou no perfil e na referência.</li>
+        <li><b>Funil comentário → Direct → WhatsApp</b> — pergunta no final de cada legenda para gerar comentário espontâneo (nunca chamada artificial só para gerar comentário) e caminho claro até o pedido.</li>
+        <li><b>Sondagem do veraneio de Pirangi</b> — o post de 15/01 testa o interesse antes de qualquer decisão sobre o itinerante.</li>
+        <li><b>Stories de apoio</b> — bastidor da produção, enquete, repost de quem marcou a marca. O feed vende; os Stories mantêm a relação entre os posts.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PRODUÇÃO ======== -->
+<section>
+  <h2><span class="num">06</span>Produção — o que fica pronto primeiro</h2>
+  <p class="sec-sub">Ordem de prioridade (Danny: “esses materiais saem primeiro e vão ficando prontos”).</p>
+  <div class="card">
+    <ol>
+      <li><b>Vídeo 1 — Permissão: pode comer doce sem açúcar</b> (vai ao ar 04/01) — gravar primeiro, com as fotos da capela.</li>
+      <li><b>Vídeo 2 — Permissão: a vontade que bate depois do almoço</b> (vai ao ar 08/01).</li>
+      <li><b>Vídeo 3 — Permissão: você merece um doce</b> (vai ao ar 13/01).</li>
+      <li><b>Vídeo 4 — Permissão: 28,2 calorias, pode comer</b> (vai ao ar 18/01).</li>
+      <li><b>Vídeo 5 — Permissão: doce de verdade, pode comer</b> (vai ao ar 22/01).</li>
+      <li><b>Fotos dos produtos na capela da Chama</b> — base de todos os carrosséis do mês (posts 01, 06, 11, 20, 25 e 29/01). Sem as fotos, os carrosséis usam a pasta do Drive.</li>
+      <li><b>Reel do Dia da Gula</b> (26/01) e <b>história da Hiliane</b> (27/01) — podem ser gravados junto com os 5 vídeos, no mesmo dia de capela, para economizar produção.</li>
+    </ol>
+    <p><b>Dependências de produção:</b></p>
+    <ul>
+      <li>Sessão de fotos na capela da Chama (alinhado em 08/12/2026) — agenda a confirmar.</li>
+      <li>Pasta de fotos do Drive — são fotos dos produtos; a Danny informou em 10/12/2026 que <b>não são tão importantes agora</b>. A pasta é da conta Google <b>danicomercial.chamacine@gmail.com</b> (a conta conectada danielly.stennia@gmail.com retorna 404 para ela). Acesso a confirmar quando for usar as fotos; os carrosséis podem usar as fotos novas da capela.</li>
+      <li>Checagem factual antes de gravar: confirmar se os produtos dos vídeos são sem glúten e sem lactose. A direção de permissão já está validada pela Danny.</li>
+    </ul>
+  </div>
+
+  <h3>Pendências de validação</h3>
+  <p class="sec-sub">Não travam o calendário, mas precisam ser confirmadas antes de produzir.</p>
+  <ul class="check">
+    <li><b>Checagem factual dos vídeos (não travar o conceito)</b> — a direção de permissão está validada pela Danny (10/12/2026). Confirmar apenas se os produtos dos vídeos são sem glúten e sem lactose; se algum não for, o roteiro não afirma. Zero açúcar, 28,2 calorias e ingredientes do bem seguem como apoio dos vídeos 1, 4 e 5.</li>
+    <li><b>Pasta de fotos do Drive</b> — não é prioridade agora (são fotos dos produtos, segundo a Danny). A pasta é da conta Google danicomercial.chamacine@gmail.com; acesso ainda a confirmar quando for usar as fotos.</li>
+    <li><b>Prints de insights dos últimos 30 posts</b> — para completar a Regra Zero com Saves e Shares reais.</li>
+    <li><b>Números reais de janeiro para o post de 29/01</b> — os 5 doces mais pedidos do mês, com a Hiliane.</li>
+    <li><b>Veraneio de Pirangi</b> — o post de 15/01 é só sondagem; a decisão do itinerante continua em estudo.</li>
+    <li><b>Divisão da verba de R$ 300,00 entre os 5 vídeos patrocinados</b> — definir com a Danny antes do primeiro impulsionamento.</li>
+    <li><b>Datas da volta às aulas em Natal</b> — o post de 25/01 assume fim de janeiro; confirmar o calendário escolar local.</li>
+    <li><b>Domínio da Bem Leve</b> — compra alinhada em 08/12/2026, ainda pendente; quando sair, atualizar o link da bio e os CTAs.</li>
+    <li><b>Ortografia do nome da proprietária</b> — Hiliane ou Hilianne: ainda sem confirmação da Danny. No calendário, usado “Hiliane”; corrigir se a Danny confirmar outra.</li>
+  </ul>
+</section>
+
+<!-- ======== OTIMIZAÇÃO + QMN ======== -->
+<section>
+  <h2><span class="num">07</span>Otimização pro algoritmo + validação da QMN</h2>
+  <div class="card">
+    <p><b>Sinais otimizados neste calendário e por quê:</b></p>
+    <ul>
+      <li><b>Tempo de permanência e retenção:</b> Reels de 30–45 s com gancho nos 3 primeiros segundos e produto em close; carrosséis com informação que exige passar os cards.</li>
+      <li><b>Salvamentos:</b> números concretos e listas úteis (“3 ideias de lancheira”, “o que tem dentro”) dão motivo para guardar.</li>
+      <li><b>Compartilhamentos:</b> temas que o público manda para alguém (“manda para quem ama doce”, Dia da Gula, volta às aulas).</li>
+      <li><b>Comentários espontâneos:</b> perguntas reais no fim de cada legenda e enquete do veraneio — nunca chamada artificial só para gerar comentário.</li>
+      <li><b>Replays:</b> vídeos curtos com número e reação (prova do sabor) convidam a rever.</li>
+    </ul>
+    <p><b>QMN — checagem interna (antes de entregar):</b></p>
+    <ul>
+      <li>Um desconhecido entenderia? Sim — cada gancho explica o que é e para quem, sem jargão.</li>
+      <li>Promessa clara? Sim — a permissão: pode comer, saciar a vontade sem culpa, bem leve como tem que ser.</li>
+      <li>Benefício específico? Sim — a permissão com prova concreta por vídeo (zero açúcar, 28,2 calorias, ingredientes do bem; sem glúten e sem lactose como apoio nos vídeos 2 e 3).</li>
+      <li>Motivo para salvar ou compartilhar? Sim — números, listas e ocasiões.</li>
+      <li>Melhor que a média do nicho? Sim — o padrão atual do perfil (foto de madrugada sem CTA) está abaixo da média; o calendário adota o padrão da referência do segmento.</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--soft)"><b>Limite honesto:</b> Saves e Shares não são públicos; a Regra Zero fica provisória até os prints de insights da Hiliane. Métricas de resultado (pedidos, custo por pedido) só existem depois do primeiro patrocínio — o calendário é plano, não promessa de resultado.</p>
+  </div>
+</section>
+
+<!-- ======== DECISÕES DA REUNIÃO ======== -->
+<section id="decisions">
+  <h2><span class="num">08</span>Decisões da reunião</h2>
+  <p class="sec-sub">O que foi decidido na reunião decisora — registrado aqui e enviado à cliente na versão final.</p>
+  <div class="card">
+    <p id="decisions-notes" data-placeholder="Clique em Editar e registre aqui o que foi decidido na reunião: posts aprovados, ajustes pedidos, prazos, responsáveis…"></p>
+  </div>
+</section>
+
+<!-- ======== APROVAÇÃO ======== -->
+<div class="approval">
+  <div class="head">
+    <b>Aprovação do calendário</b>
+    <span>Calendário Editorial — Bem Leve • Janeiro/2027 · Método MOOD — Método de Over Oferta Digital Chama Cine</span>
+  </div>
+  <div class="body">
+    <p>Preparado por <b>Danny Araújo</b> — Diretoria Comercial, Chama Cine<br><b>Juliana Veríssimo</b> — Redatora e Social Media</p>
+    <p><b>Aguardando aprovação.</b></p>
+    <div class="sign">
+      <div class="line"><span>Aprovado por (cliente)</span>___________________________________</div>
+      <div class="line"><span>Data</span>___________________________________</div>
+    </div>
+    <div class="contacts">
+      <b>Chama Cine</b> — Núcleo de Comunicação e Tecnologia em Vendas ·
+      chamacine.com.br · adm@chamacine.com.br ·
+      WhatsApp (84) 99630-5371 · Instagram @chamacine
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+<button class="print-btn" onclick="window.print()">Baixar PDF / Imprimir</button>
+<script id="editor-script">
+(function(){
+  'use strict';
+  var LS_KEY='bemleve-jan2027-draft-v1';
+  var EDITABLE_SELECTORS=[
+    'h1','.subtitle','.meta span','.status',
+    '.idea .tag','.idea p','.idea small',
+    'h2','.sec-sub',
+    '.card h3','.card p','.card li',
+    '.check li',
+    '.post .day','.post .dow','.post .fmt','.post h3',
+    '.post .hook','.post .cta','.post .detail','.post .badge',
+    'th','td',
+    '.approval .head b','.approval .head span',
+    '.approval .body p','.approval .contacts',
+    '.sign .line',
+    '#decisions-notes'
+  ];
+  var STATUS_LABELS={aprovado:'Aprovado',ajustar:'Ajustar',excluir:'Excluir'};
+  var NEW_POST_HTML=
+    '<article class="post">'+
+      '<div class="top"><span class="day">DD/MM</span><span class="dow">dia</span><span class="fmt">Formato</span></div>'+
+      '<h3>Novo post — título</h3>'+
+      '<p class="hook">“Gancho do post.”</p>'+
+      '<p class="cta">CTA: <b>Faça seu pedido</b> · Orgânico · 12:30</p>'+
+      '<p class="detail">Detalhe do post.</p>'+
+    '</article>';
+  var editing=false;
+  var saveTimer=null;
+
+  function fmtTime(d){ try{ return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function fmtDateTime(d){ try{ return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+  function setSaveStatus(msg){ var el=document.getElementById('save-status'); if(el) el.textContent=msg; }
+
+  function ensurePostTools(article){
+    if(article.querySelector('.post-tools')) return;
+    var tools=document.createElement('div');
+    tools.className='post-tools';
+    tools.innerHTML='<span class="status-badge"></span>'+
+      '<span class="status-ctrl">'+
+        '<button type="button" data-act="set-status" data-value="aprovado">Aprovado</button>'+
+        '<button type="button" data-act="set-status" data-value="ajustar">Ajustar</button>'+
+        '<button type="button" data-act="set-status" data-value="excluir">Excluir</button>'+
+        '<button type="button" data-act="set-status" data-value="">Limpar</button>'+
+      '</span>'+
+      '<button type="button" class="remove-post" data-act="remove-post">Remover post</button>';
+    article.insertBefore(tools, article.firstChild);
+    syncPostStatus(article);
+  }
+  function syncPostStatus(article){
+    var st=article.getAttribute('data-status')||'';
+    var badge=article.querySelector('.status-badge');
+    if(badge) badge.textContent=STATUS_LABELS[st]||'';
+    article.classList.toggle('excluded', st==='excluir');
+  }
+  function markEditables(){
+    document.querySelectorAll(EDITABLE_SELECTORS.join(',')).forEach(function(el){
+      el.setAttribute('contenteditable','true');
+      el.setAttribute('spellcheck','false');
+    });
+  }
+  function unmarkEditables(){
+    document.querySelectorAll('[contenteditable]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+  }
+  function setEditing(on){
+    editing=on;
+    document.body.classList.toggle('editing', on);
+    var btn=document.getElementById('edit-toggle');
+    if(btn) btn.textContent=on?'Concluir edição':'Editar';
+    if(on){ markEditables(); }
+    else { unmarkEditables(); saveDraft(); }
+  }
+  function serializeDraft(){
+    var w=document.querySelector('.wrap');
+    var clone=w.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+    return clone.innerHTML;
+  }
+  function saveDraft(){
+    try{
+      localStorage.setItem(LS_KEY, JSON.stringify({v:1, savedAt:new Date().toISOString(), html:serializeDraft()}));
+      setSaveStatus('Salvo automaticamente às '+fmtTime(new Date()));
+    }catch(e){
+      setSaveStatus('Não foi possível salvar (armazenamento indisponível)');
+    }
+  }
+  function scheduleSave(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(saveDraft, 600);
+  }
+  function restoreDraft(){
+    try{
+      var raw=localStorage.getItem(LS_KEY);
+      if(!raw) return false;
+      var data=JSON.parse(raw);
+      if(!data||!data.html) return false;
+      document.querySelector('.wrap').innerHTML=data.html;
+      setSaveStatus('Rascunho restaurado — salvo em '+fmtDateTime(new Date(data.savedAt)));
+      return true;
+    }catch(e){ return false; }
+  }
+  function addPost(){
+    var grid=document.querySelector('.grid');
+    if(!grid) return;
+    var tmp=document.createElement('div');
+    tmp.innerHTML=NEW_POST_HTML;
+    var article=tmp.firstChild;
+    grid.appendChild(article);
+    ensurePostTools(article);
+    if(editing) markEditables();
+    if(article.scrollIntoView) article.scrollIntoView({behavior:'smooth',block:'center'});
+    saveDraft();
+  }
+  function exportFinal(){
+    var clone=document.documentElement.cloneNode(true);
+    var cbody=clone.querySelector('body');
+    cbody.classList.remove('editing','has-toolbar');
+    ['#toolbar','.print-btn','.status-ctrl','.remove-post','#add-post','#editor-script'].forEach(function(sel){
+      clone.querySelectorAll(sel).forEach(function(el){ el.remove(); });
+    });
+    clone.querySelectorAll('[contenteditable]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+    clone.querySelectorAll('.post[data-status="excluir"]').forEach(function(el){ el.remove(); });
+    var notes=clone.querySelector('#decisions-notes');
+    if(notes && !notes.textContent.trim()) notes.textContent='Sem decisões registradas.';
+    var html='<!DOCTYPE html>\n'+clone.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='calendario-editorial-bem-leve-janeiro-2027-final.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    setSaveStatus('Versão final baixada — calendario-editorial-bem-leve-janeiro-2027-final.html');
+  }
+
+  document.addEventListener('click', function(ev){
+    var t=ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!t) return;
+    var act=t.getAttribute('data-act');
+    if(act==='edit-toggle'){ setEditing(!editing); }
+    else if(act==='export-final'){ exportFinal(); }
+    else if(act==='discard-draft'){
+      if(confirm('Descartar todas as edições e voltar ao conteúdo original do arquivo?')){
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        location.reload();
+      }
+    }
+    else if(act==='add-post'){ addPost(); }
+    else if(act==='set-status'){
+      var article=t.closest('.post');
+      if(!article) return;
+      var val=t.getAttribute('data-value')||'';
+      if(val){ article.setAttribute('data-status', val); }
+      else { article.removeAttribute('data-status'); }
+      syncPostStatus(article);
+      saveDraft();
+    }
+    else if(act==='remove-post'){
+      var article2=t.closest('.post');
+      if(!article2) return;
+      if(confirm('Remover este post do calendário?')){ article2.remove(); saveDraft(); }
+    }
+  });
+
+  var wrap=document.querySelector('.wrap');
+  if(wrap) wrap.addEventListener('input', scheduleSave);
+
+  restoreDraft();
+  document.querySelectorAll('.post').forEach(ensurePostTools);
+})();
+</script>
+</body>
+</html>
