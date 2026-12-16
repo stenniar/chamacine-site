@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário editorial FSuits — Janeiro/2027 — Chama Cine</title>
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  PADRÃO DE DOCUMENTO INTERNO — CHAMA CINE (Clean de produção)
+  Definido em 10/12/2026 por Danny Araújo; aliviado em 10/12/2026
+  (cabeçalho claro, fundo branco — sem preto/creme chapado). Copie este arquivo e
+  preencha os campos marcados com [COLCHETES]. Não edite o CSS
+  estrutural sem combinar com a Danny.
+
+  CORES (tokens em :root)
+    --paper #FFFFFF  fundo branco (página leve — sem fundo chapado)
+    --card  #FFFFFF  fundo de cartões e tabelas (branco)
+    --stone #F7F5F2  acento mínimo (nunca fundo de área grande)
+    --line  #E5E0D6  bordas hairline (1px)
+    --ink   #111111  títulos e texto principal — NUNCA como fundo sólido
+    --red   #E10600  SÓ nos marcadores-chave (número de seção,
+                     selo de destaque, estado ativo, traço vermelho)
+    --green #1a7f37 / --amber #9a6a00  só como texto de etiqueta
+    de status (Aprovado / Ajustar), nunca como fundo colorido.
+
+  TIPOGRAFIA (sem webfont — o arquivo é autocontido e offline)
+    Sans limpa do sistema em tudo; pesos 400–600, sem bold pesado.
+    Títulos: peso 600 no máximo; hierarquia por tamanho e
+    espaçamento, não por peso. Caixa alta só nos títulos de seção
+    (h2) e em rótulos curtos, sempre com tracking modesto
+    (.04–.06em). Sem monospace em lugar nenhum — números, selos
+    e tabelas usam a mesma sans, peso 500–600.
+    Corpo: sans do sistema, 15px, line-height 1.62.
+
+  ESPAÇAMENTO
+    Largura máxima 880px. Seção: margin-top 48px. Título de seção:
+    borda superior 2px #111 + número vermelho em sans, peso 600.
+    Divisórias hairline 1px #E5E0D6. Respiro generoso, nada grudado.
+
+  FAZER
+    - Cabeçalho claro (branco) com o wordmark CHAMA adaptado para fundo claro (letras #111 + burst vermelho) + slogan em cinza.
+    - Títulos de seção em caixa alta com número vermelho.
+    - Grade como tabela editorial: células planas, divisórias hairline.
+    - Vermelho só onde importa. Rodapé de aprovação claro, com moldura 2px #111,
+      contatos da Chama e linhas de assinatura e data.
+
+  NÃO FAZER
+    - Sem gradientes (nem linear, nem radial).
+    - Sem fundo preto chapado e sem fundo creme chapado: página branca; creme só como
+      acento mínimo, nunca como fundo de área grande.
+    - Sem cantos arredondados além de 2px (prefira cantos retos).
+    - Sem sombras em cards (só bordas hairline #E5E0D6).
+    - Sem emoji como decoração de interface (botões e selos com
+      texto; status como etiqueta plana de texto com borda).
+    - Sem selos multicoloridos / rainbow.
+    - Sem herói genérico centralizado e sem faixas fotográficas.
+  ═══════════════════════════════════════════════════════════════════
+-->
+<style>
+  :root{
+    --ink:#111111; --ink2:#3d3a35; --red:#E10600; --red-d:#b00500;
+    --paper:#FFFFFF; --card:#FFFFFF; --stone:#F7F5F2; --line:#E5E0D6;
+    --muted:#6f6a61; --text:#1d1a16; --soft:#6f6a60;
+    --green:#1a7f37; --amber:#9a6a00;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  b,strong{font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:#fff;color:var(--text);
+    font-family:var(--sans);font-size:15px;line-height:1.62}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 40px}
+
+  /* Faixa Chama */
+  .brand-bar{background:#fff;color:var(--text);padding:26px 22px 22px;border-bottom:2px solid var(--red)}
+  .brand-bar .inner{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .brand-bar svg{width:210px;height:auto;display:block}
+  .brand-slogan{font-size:12.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:16px;line-height:1.6}
+  .brand-slogan b{color:var(--ink);display:block}
+  .client-lockup{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right}
+  .client-lockup .who{font-size:13px;line-height:1.5;color:var(--muted)}
+  .client-lockup .who b{color:var(--ink);font-size:14px}
+
+  /* Título */
+  header.doc{padding:28px 0 8px}
+  .kicker{color:var(--red);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:30px;line-height:1.2;margin:8px 0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .subtitle{font-size:16.5px;color:var(--ink2);max-width:640px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 4px;font-size:13px;color:var(--soft)}
+  .meta b{color:var(--text)}
+  .status{display:inline-block;margin-top:10px;background:transparent;color:var(--ink);
+    font-size:12px;font-weight:600;letter-spacing:.02em;
+    padding:6px 10px;border:1px solid var(--ink);border-radius:2px}
+  .status em{color:var(--red);font-style:normal}
+
+  /* Seções */
+  section{margin-top:48px}
+  h2{font-size:19px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin:0 0 6px;padding-top:16px;border-top:2px solid var(--ink)}
+  h2 .num{color:var(--red);font-weight:600;margin-right:10px}
+  .sec-sub{color:var(--soft);font-size:13.5px;margin:0 0 16px}
+  h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:22px 0 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:16px 18px;margin-top:12px}
+  .card p{margin:6px 0}
+  .card ul,.card ol{margin:6px 0;padding-left:20px}
+  .card li{margin:4px 0}
+
+  /* Grade / tabela editorial */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border:1px solid var(--line);background:var(--card)}
+  .cell{background:var(--card);border:0;border-bottom:1px solid var(--line);padding:16px 18px}
+  .cell:nth-child(odd){border-right:1px solid var(--line)}
+  .cell h3{margin:0 0 4px}
+
+  /* Tabelas */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);margin-top:12px;font-size:13.5px}
+  th{background:#fff;color:var(--ink);text-align:left;padding:10px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+  td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{white-space:nowrap;font-weight:600}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .two-col .card{margin-top:0}
+  .two-col h3{margin-top:0}
+
+  /* Selos / etiquetas */
+  .badge{display:inline-block;background:#fff;color:var(--red);border:1px solid var(--red);font-size:11.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:2px}
+  .tag{display:inline-block;background:transparent;font-size:11.5px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;border-radius:2px}
+  .tag.green{color:var(--green)}
+  .tag.amber{color:var(--amber)}
+  .tag.red{color:var(--red)}
+
+  /* Rodapé de aprovação */
+  .approval{margin-top:48px;border:2px solid var(--ink);border-radius:0}
+  .approval .head{background:#fff;color:var(--ink);padding:16px 20px;border-bottom:2px solid var(--red)}
+  .approval .head b{font-size:16px}
+  .approval .head span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .approval .body{padding:18px 20px;background:var(--card)}
+  .approval .body p{margin:6px 0}
+  .sign{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px}
+  .sign .line{flex:1 1 220px}
+  .sign .line span{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--soft)}
+  .contacts{margin-top:14px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+  .contacts b{color:var(--text)}
+
+  @media (max-width:640px){
+    .grid,.two-col{grid-template-columns:1fr}
+    .cell:nth-child(odd){border-right:0}
+    h1{font-size:24px}
+    .brand-bar svg{width:170px}
+    .client-lockup{margin-left:0;text-align:left}
+    .brand-slogan{border-left:0;padding-left:0}
+    table{font-size:12.5px}
+    td:first-child{white-space:normal}
+  }
+  @media print{
+    body{background:#fff;background-image:none}
+    .wrap{max-width:100%;padding:0}
+    .card,.approval{break-inside:avoid}
+    section{break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+<div class="brand-bar">
+  <div class="inner">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="182.5 205.8 476.7 148.9" role="img" aria-label="Chama Cine"><path fill-rule="nonzero" fill="#E91708" fill-opacity="1" d="M 251.023438 335.957031 L 251.023438 224.503906 L 232.277344 205.753906 L 232.277344 233.71875 L 206.5 222.839844 L 217.28125 249.375 L 188.640625 249.375 L 208.417969 269.15625 L 182.519531 279.6875 L 208.898438 290.820312 L 188.652344 311.074219 L 216.621094 311.074219 L 205.746094 336.835938 L 232.277344 326.0625 L 232.277344 354.695312 Z M 251.023438 335.957031 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 275.078125 347.898438 C 270.671875 347.652344 266.96875 346.03125 263.96875 343.03125 C 260.96875 340.035156 259.46875 336.390625 259.46875 332.105469 L 259.46875 228.34375 C 259.46875 223.9375 261 220.203125 264.0625 217.144531 C 267.121094 214.082031 270.855469 212.550781 275.261719 212.550781 C 279.789062 212.796875 283.527344 214.417969 286.464844 217.417969 C 289.402344 220.417969 290.875 224.0625 290.875 228.34375 L 290.875 261.585938 L 282.425781 261.585938 L 282.425781 228.34375 C 282.425781 226.386719 281.71875 224.671875 280.3125 223.203125 C 278.90625 221.734375 277.21875 221 275.261719 221 C 273.179688 221 271.433594 221.734375 270.027344 223.203125 C 268.621094 224.671875 267.917969 226.386719 267.917969 228.34375 L 267.917969 332.105469 C 267.917969 334.066406 268.621094 335.75 270.027344 337.15625 C 271.433594 338.5625 273.179688 339.265625 275.261719 339.265625 C 277.21875 339.265625 278.90625 338.5625 280.3125 337.15625 C 281.71875 335.75 282.425781 334.066406 282.425781 332.105469 L 282.425781 298.683594 L 290.875 298.683594 L 290.875 332.105469 C 290.875 336.390625 289.339844 340.09375 286.28125 343.214844 C 283.21875 346.339844 279.488281 347.898438 275.078125 347.898438 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 353.128906 345.695312 L 334.027344 345.695312 L 334.027344 287.664062 L 319.886719 287.664062 L 319.886719 345.695312 L 300.789062 345.695312 L 300.789062 214.570312 L 319.886719 214.570312 L 319.886719 272.789062 L 334.027344 272.789062 L 334.027344 214.570312 L 353.128906 214.570312 Z M 353.128906 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 397.199219 303.640625 L 390.222656 227.058594 L 389.121094 227.058594 L 382.140625 303.640625 Z M 420.15625 345.695312 L 400.875 345.695312 L 398.484375 318.515625 L 380.855469 318.515625 L 378.46875 345.695312 L 359.183594 345.695312 L 375.53125 214.570312 L 403.996094 214.570312 Z M 420.15625 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 534.75 345.695312 L 505.183594 345.695312 L 505 265.074219 L 504.265625 264.890625 L 489.386719 333.207031 L 469.371094 333.207031 L 454.496094 265.074219 L 453.578125 265.257812 L 453.394531 345.695312 L 423.824219 345.695312 L 430.804688 214.570312 L 462.210938 214.570312 L 478.921875 298.867188 L 479.65625 298.867188 L 496.367188 214.570312 L 527.769531 214.570312 Z M 534.75 345.695312 "/><path fill-rule="nonzero" fill="#111111" fill-opacity="1" d="M 604.351562 284.542969 L 601.042969 228.160156 L 596.453125 228.160156 L 593.148438 284.542969 Z M 659.261719 345.695312 L 607.839844 345.695312 L 606.1875 318.515625 L 591.3125 318.515625 L 589.660156 345.695312 L 538.238281 345.695312 L 558.621094 214.570312 L 638.875 214.570312 Z M 659.261719 345.695312 "/></svg>
+    <div class="brand-slogan"><b>Chama Cine</b>Núcleo de Comunicação<br>e Tecnologia em Vendas</div>
+    <div class="client-lockup">
+      <div class="who"><b>FSuits</b><br>Hospedagem automatizada · Pipa/RN e São Paulo/SP<br>@fsuits_</div>
+    </div>
+<div class="wrap">
+<header class="doc">
+<div class="kicker">Chama Cine · Calendário editorial</div>
+<h1>FSuits — Janeiro de 2027</h1>
+<p class="subtitle">Na cidade ou na praia: transformar férias, verão em Pipa e o aniversário de São Paulo em reserva, com cena real antes de adjetivo.</p>
+<div class="meta"><span>Cliente: <b>FSuits (@fsuits_)</b></span><span>Período: <b>1 a 31/01/2027</b></span><span>Elaborado: <b>16/12/2026</b></span></div>
+<span class="status">Aguardando aprovação — <em>nada publicado ou enviado</em></span>
+</header>
+
+<section><h2><span class="num">01</span>Leitura do perfil</h2>
+<p class="sec-sub">Observado em 16/12/2026 no @fsuits_.</p>
+<div class="card"><p><b>31.796 seguidores, 209 posts.</b> Bio clara: hospedagem automatizada em Pipa/RN e SP, reservas pelo link. O problema não é a base, é a conversa: posts recentes com 1 a 13 curtidas e 0 a 2 comentários, legendas poéticas genéricas, frequência irregular com buracos de semanas.</p>
+<p><b>Ativo subutilizado:</b> prova social dos anúncios — Oscar Freire 4,9 (116 avaliações), Pipa 4,93 (27), Superhost — quase ausente do feed.</p>
+<p><b>Repetir:</b> cena real, contraste cidade × praia, automação em uso, roteiro salvável, prova com número. <b>Parar:</b> legenda genérica, foto institucional sem pergunta, post sem ritmo, “São Paulo” sem dizer qual unidade.</p></div></section>
+
+<section><h2><span class="num">02</span>Quem segue e como conversar</h2>
+<p class="sec-sub">Escaneamento qualitativo, sem demografia inventada: insights da conta ainda não acessados.</p>
+<div class="two-col">
+<div class="card"><h3>Observado</h3><p>Comentários raríssimos; o mais expressivo fala em levar a mãe a um lugar tranquilo. O conteúdo que mais circulou foi criadora parceira mostrando a casa de Pipa para família e amigos. Hóspedes elogiam limpeza, organização, localização e praticidade.</p></div>
+<div class="card"><h3>Inferência a validar</h3><p>Dois trilhos: famílias e grupos (Pipa no verão, SP em férias e feriadão) e casais/viajantes a trabalho (studio prático em SP). Linguagem direta e acolhedora, benefício concreto, pergunta simples no fim. CTA único: reservar pelo link da bio ou Direct com a data.</p></div>
+</div></section>
+
+<section><h2><span class="num">03</span>Unidades e janeiro nos destinos</h2>
+<p class="sec-sub">Todas as unidades entram, em rodízio semanal.</p>
+<table><thead><tr><th>Unidade</th><th>Local</th><th>Para quem</th></tr></thead><tbody>
+<tr><td>FSuits Pipa</td><td>Tibau do Sul/RN, perto da Praia do Amor</td><td>Casa inteira para 6: piscina privativa aquecida, churrasqueira, Alexa</td></tr>
+<tr><td>FSuits Oscar Freire</td><td>Pinheiros/Jardim Paulista, SP</td><td>Flat para 2: gastronomia e compras a pé, metrô perto, workspace</td></tr>
+<tr><td>FSuits Paulista</td><td>Região da Av. Paulista, SP</td><td>Studio automatizado para 2: trabalho e eventos</td></tr>
+<tr><td>FSuits Vila Mariana</td><td>Vila Mariana, SP, perto do metrô e do Ibirapuera</td><td>Até 5 hóspedes: grupo e família em SP</td></tr>
+</tbody></table>
+<div class="card"><p><b>São Paulo:</b> feriadão de 1 a 3/01; Copinha de 2 a 25/01 com final no Pacaembu; férias escolares com programação em parques; aniversário da cidade em 25/01 (seg, feriado municipal, 473 anos), com o 29º Troféu Cidade de São Paulo no Ibirapuera e feriadão de 23 a 25/01. Programação oficial do aniversário a confirmar.</p>
+<p><b>Pipa:</b> reta final do Réveillon Let's Pipa até 02/01, Pipa Boat Party em 03/01 (confirmar), alta temporada o mês inteiro, Pôr do Sábado na Lagoa de Guaraíras em 31/01 segundo guia local (a confirmar) e antecipação do Carnaval de 6 a 9/02.</p></div></section>
+
+<section><h2><span class="num">04</span>Frequência proposta</h2>
+<p class="sec-sub">Ritmo reconhecível sem estourar a operação.</p>
+<div class="card"><p><b>Feed: 4 posts por semana (seg, qua, sex e dom), 16 no mês</b> — 8 Reels para alcance de estranhos e 8 carrosséis salvaveis para decisão de reserva. <b>Stories diários e leves</b> para conversa e urgência de data. Horário sugerido 18h30–19h30, a validar com os insights da conta.</p></div></section>
+
+<section><h2><span class="num">05</span>Calendário dia a dia</h2>
+<p class="sec-sub">Gancho, ideia central e CTA de cada pauta. Detalhe de produção no Markdown.</p>
+<table><thead><tr><th>Data</th><th>Unidade</th><th>Formato</th><th>Gancho</th><th>Ideia central</th><th>CTA</th></tr></thead>
+<tbody><tr><td>Sex 01/01</td><td>Pipa</td><td>Reel</td><td>Acordou em 2027. Agora imagina acordar assim.</td><td>Ano Novo na casa: piscina, café sem pressa, automação abrindo o dia</td><td>Link da bio: datas de janeiro ⚠️C1</td></tr>
+<tr><td>Dom 03/01</td><td>São Paulo</td><td>Carrossel</td><td>Janeiro em SP sem cair em cilada de hospedagem</td><td>Copinha e férias: metrô, cozinha e workspace; mapa das unidades SP</td><td>Salva e manda para quem vem a SP</td></tr>
+<tr><td>Qua 06/01</td><td>Oscar Freire</td><td>Reel</td><td>Trabalhar de SP sem morar em hotel</td><td>Workcation: Wi-Fi rápido, mesa, metrô perto</td><td>Direct com a data</td></tr>
+<tr><td>Sex 08/01</td><td>Pipa</td><td>Carrossel</td><td>48h em Pipa com a família sem correria</td><td>Roteiro salvável com a casa como base (6 hóspedes)</td><td>Salva para montar a viagem</td></tr>
+<tr><td>Dom 10/01</td><td>Vila Mariana</td><td>Reel</td><td>5 pessoas em SP sem apertar ninguém</td><td>Grupo/família perto do metrô e do Ibirapuera</td><td>Link da bio</td></tr>
+<tr><td>Seg 11/01</td><td>SP · 3 unidades</td><td>Carrossel</td><td>Oscar Freire, Paulista ou Vila Mariana?</td><td>Comparativo por perfil de viagem</td><td>Comenta seu perfil ⚠️C3/C4</td></tr>
+<tr><td>Qua 13/01</td><td>Pipa</td><td>Reel</td><td>Alexa, prepara a casa para a gente</td><td>Automação em uso e check-in pelo celular</td><td>Reserva pelo link</td></tr>
+<tr><td>Sex 15/01</td><td>SP família</td><td>Carrossel</td><td>Férias em SP com criança: onde ficar e o que fazer</td><td>Parques e museus; base com cozinha (confirmar agenda)</td><td>Salva e compartilha</td></tr>
+<tr><td>Dom 17/01</td><td>Pipa</td><td>Reel</td><td>O pôr do sol que faz você estender a diária</td><td>Falésias e lagoa no fim de tarde</td><td>Direct: extensão de estadia</td></tr>
+<tr><td>Qua 20/01</td><td>Oscar Freire</td><td>Carrossel</td><td>Um dia perfeito a pé da Oscar Freire</td><td>Roteiro a pé para casal</td><td>Salva para o fim de semana</td></tr>
+<tr><td>Sex 22/01</td><td>SP feriadão</td><td>Reel</td><td>Feriadão de SP: você fica ou você foge?</td><td>23 a 25/01: aniversário da cidade, corrida e Copinha</td><td>Reserva do feriadão ⚠️C1</td></tr>
+<tr><td>Dom 24/01</td><td>Vila Mariana</td><td>Carrossel</td><td>Amanhã SP faz 473 anos. Seu roteiro começa no Ibirapuera</td><td>Troféu Cidade de São Paulo e parque</td><td>Marca quem vai correr</td></tr>
+<tr><td>Seg 25/01</td><td>São Paulo</td><td>Reel</td><td>473 anos de SP, do jeito de quem mora aqui</td><td>Aniversário da cidade a partir das unidades</td><td>Comenta: qual SP é a sua?</td></tr>
+<tr><td>Qua 27/01</td><td>Pipa</td><td>Carrossel</td><td>Carnaval em Pipa se reserva em janeiro</td><td>Casa para grupo; Carnaval de 6 a 9/02</td><td>Direct: CARNAVAL + datas ⚠️C1</td></tr>
+<tr><td>Sex 29/01</td><td>Paulista / Vila Mariana</td><td>Reel</td><td>Fim de semana em SP sem gastar com deslocamento</td><td>Metrô, Ibirapuera e Paulista</td><td>Link da bio</td></tr>
+<tr><td>Dom 31/01</td><td>Pipa / Guaraíras</td><td>Carrossel</td><td>Janeiro termina, o verão não</td><td>Pôr do sol na lagoa (a confirmar) e convite para fevereiro</td><td>Reserva de fevereiro ⚠️C1</td></tr></tbody></table></section>
+
+<section><h2><span class="num">06</span>O que entra, o que não entra</h2>
+<div class="two-col">
+<div class="card"><h3>Entra</h3><p>Cena real, unidade e bairro nomeados, capacidade em número, roteiro salvável, prova social real, CTA único de reserva, legenda curta com palavra-chave do destino.</p></div>
+<div class="card"><h3>Não entra</h3><p>Legenda poética genérica, banco de imagem como se fosse a unidade, preço sem condição, evento não confirmado, “luxo” sem prova, post sem CTA.</p></div>
+</div>
+<div class="card"><p><b>Validações antes de publicar:</b> lista oficial de unidades e capacidades, fotos e vídeos reais, insights da conta, disponibilidade e tarifas, programação oficial dos eventos marcados “a confirmar”, autorização para avaliações de hóspedes, revisão de bio e destaques por unidade.</p></div></section>
+
+<section><h2><span class="num">07</span>Pontos a confirmar com a FSuits</h2>
+<p class="sec-sub">Resposta necessária antes de fechar o calendário e emitir o PDF de aprovação. As pautas impactadas estão marcadas com ⚠️C1–C5.</p>
+<table><thead><tr><th>#</th><th>Ponto a confirmar</th><th>O que precisamos</th><th>Pautas impactadas</th></tr></thead><tbody>
+<tr><td>C1</td><td><b>Ocupação e disponibilidade</b></td><td>Datas livres/ocupadas de janeiro por unidade; fevereiro e Carnaval (6–9/02) em Pipa; datas para empurrar ou proteger</td><td>01/01, 22/01, 27/01, 31/01, Stories de sexta</td></tr>
+<tr><td>C2</td><td><b>Avaliações do Airbnb para prova social</b></td><td>Se a FSuits disponibiliza avaliações e autoriza o uso no feed/Stories, com nome ou anonimizado; idem fotos de hóspedes</td><td>Stories de quinta, prova social</td></tr>
+<tr><td>C3</td><td><b>Capacidades oficiais</b></td><td>Hóspedes, quartos e camas oficiais de cada unidade</td><td>10/01, 11/01, menções a capacidade</td></tr>
+<tr><td>C4</td><td><b>Paulista × Vila Mariana</b></td><td>Unidades distintas ou mesma operação? Bairro oficial de cada uma</td><td>11/01, 29/01, bio e destaques</td></tr>
+<tr><td>C5</td><td><b>Tarifas</b></td><td>Faixa de diária jan/fev por unidade; pode citar preço no conteúdo ou só no link/Direct?</td><td>CTAs de reserva</td></tr>
+</tbody></table>
+<div class="card"><p><b>Outras validações:</b> fotos e vídeos reais por unidade, insights da conta, programação oficial dos eventos “a confirmar”, revisão de bio e destaques por unidade.</p></div></section>
+
+<div class="approval"><div class="head"><b>Aprovação</b><span>Calendário editorial FSuits — Janeiro/2027 · Método MOOD Chama Cine</span></div>
+<div class="body"><p>Preparado por <b>Danny Araújo</b> — Diretoria Comercial, Chama Cine<br><b>Juliana Veríssimo</b> — Redatora e Social Media</p>
+<p><b>Aguardando aprovação.</b></p>
+<div class="sign"><div class="line"><span>Aprovado por (cliente)</span>___________________________________</div><div class="line"><span>Data</span>___________________________________</div></div>
+<div class="contacts"><b>Chama Cine</b> — Núcleo de Comunicação e Tecnologia em Vendas · chamacine.com.br · adm@chamacine.com.br · WhatsApp (84) 99630-5371 · Instagram @chamacine</div>
+</div></div>
+</div></body></html>
